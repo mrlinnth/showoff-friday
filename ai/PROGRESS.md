@@ -27,8 +27,8 @@ Updated: 2026-11-11
 - Deadline: live by Friday 2026-11-20. PRD priority 1 features first.
 - UI: atomic components on daisyUI; `docs/components.md` + dev `/styleguide`.
 - `DATA_DIR` env (`./data` dev, `/data` Docker); migrations run on app start.
-- Git: merge task branches into local `develop`. Version ranges use `~`.
-- Prettier defaults. `@types/better-sqlite3@~9.6` (no 13.x types exist).
+- Git: merge into local `develop`. Ranges use `~`. Prettier defaults.
+  `@types/better-sqlite3@~9.6` (no 13.x types exist).
 
 ## Ruled out
 
@@ -56,7 +56,4 @@ Updated: 2026-11-11
 - Push `develop`? When to bring `main` up to date?
 - Team timezone (default UTC): PRD › Prototype decisions.
 - Astro 7.4 Fonts API stable? Task 2.1 checks; fallback Google Fonts links.
-
-## Blockers
-
-- None. Herd workers stop on permission prompts; the user answers them.
+- Blockers: none. Herd workers stop on permission prompts; user answers.
