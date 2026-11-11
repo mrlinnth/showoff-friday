@@ -26,7 +26,7 @@ Build Task 1.2 of `ai/plans/project-setup/01-scaffold.md`.
 - If a pinned version cannot be installed, the worker stops and reports
   instead of picking another version.
 
-## Phase 1: Tailwind 4 and daisyUI 5
+## Phase 1: Tailwind 4 and daisyUI 5 [DONE]
 
 Worker: sonnet
 
@@ -64,3 +64,9 @@ Tests:
   `.btn` rule and a `.btn-primary` rule. Then stop the dev server.
 
 ## Result
+
+- Phase 1: Tailwind and daisyUI added (tailwindcss 4.3.5, @tailwindcss/vite
+  4.3.5 in dependencies as `astro add` placed them, daisyui 5.7.50 dev).
+  check and build pass. Astro 7 dev inlines CSS in a `<style>` tag; it has
+  `.btn` and `.btn-primary`. Note: `astro dev` runs as a daemon; stop it
+  with `astro dev stop`.
