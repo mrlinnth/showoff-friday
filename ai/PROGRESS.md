@@ -5,8 +5,8 @@ Updated: 2026-11-11
 ## Current
 
 - Feature: project-setup (built with `/herd`, one task at a time)
-- Task: 1.3 done; next is Task 1.4 (config and constants)
-- Branch: `develop` at 9ef6962 (not pushed). `main` is behind (Task 1.1 only).
+- Task: 1.4 done; next is Task 1.5 (database plumbing)
+- Branch: `develop` at 05f20ea (not pushed). `main` is behind (Task 1.1 only).
 - Active plan file: `ai/plans/project-setup/01-scaffold.md` (checkboxes not
   ticked; herd records in `ai/herd/2026-11-11-task-1-*.md`)
 
@@ -18,6 +18,11 @@ Updated: 2026-11-11
   typescript-eslint strictTypeChecked for `.ts`, eslint-plugin-astro,
   Prettier + astro plugin; `lint` and `format` scripts). Versions and notes:
   each `ai/herd/` record › Result. lint, check, build pass.
+- Task 1.4 (T1, no herd record): `src/lib/config.ts` (`DATA_DIR`,
+  `TEAM_TIMEZONE` from `process.env`), `src/lib/constants.ts`
+  (`EDITION_PHASES`, `NAV_ITEMS` with string icon names, `ROUTES`). Added
+  dev dep `@types/node@~26.6` (plan missed it; lint/check need it;
+  approved under Autonomous mode). lint and check pass.
 
 ## Decisions
 
