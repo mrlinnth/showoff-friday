@@ -29,7 +29,7 @@ Build Task 1.3 of `ai/plans/project-setup/01-scaffold.md`.
 - `npm run format` may reformat existing files (for example the missing final
   newline in `astro.config.mjs`). That is expected.
 
-## Phase 1: ESLint and Prettier
+## Phase 1: ESLint and Prettier [DONE]
 
 Worker: sonnet
 
@@ -62,3 +62,9 @@ Tests:
 - `npm run lint && npm run check && npm run build` passes.
 
 ## Result
+
+- Phase 1: ESLint 10.14.0, typescript-eslint 8.72.2, eslint-plugin-astro
+  3.2.1, prettier 3.10.0, prettier-plugin-astro 1.1.2. lint, check and build
+  pass. Prettier uses its default double quotes. `js.configs.recommended`
+  left out (needs `@eslint/js`, not in the spec). npm reports 10 moderate
+  audit warnings, not handled.

@@ -1,0 +1,6 @@
+dist/
+.astro/
+ai/
+drizzle/
+data/
+package-lock.json
