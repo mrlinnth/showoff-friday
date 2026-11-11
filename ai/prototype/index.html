@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en" data-theme="showoff">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showoff Friday — Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5.7.50/daisyui.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.5/dist/cdn.min.js"></script>
+  <style>
+    /* One custom daisyUI theme: clean and friendly, light only */
+    [data-theme="showoff"] {
+      color-scheme: light;
+      --color-base-100: #ffffff;
+      --color-base-200: #f7f5f1;
+      --color-base-300: #ebe7df;
+      --color-base-content: #1f2330;
+      --color-primary: #5847e8;
+      --color-primary-content: #ffffff;
+      --color-secondary: #ffc24b;
+      --color-secondary-content: #3a2a00;
+      --color-accent: #2fb59f;
+      --color-accent-content: #04302a;
+      --color-neutral: #2a2f3d;
+      --color-neutral-content: #f7f5f1;
+      --color-info: #3b8ff0;
+      --color-info-content: #ffffff;
+      --color-success: #23a26b;
+      --color-success-content: #ffffff;
+      --color-warning: #f29b1d;
+      --color-warning-content: #3a2400;
+      --color-error: #e5484d;
+      --color-error-content: #ffffff;
+      --radius-selector: 1rem;
+      --radius-field: 0.75rem;
+      --radius-box: 1.25rem;
+      --size-selector: 0.25rem;
+      --size-field: 0.25rem;
+      --border: 1px;
+      --depth: 1;
+      --noise: 0;
+    }
+    body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    .font-display { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; }
+    [x-cloak] { display: none !important; }
+    .fieldset p.label { white-space: normal; }
+    .wrap-hidden { filter: blur(10px) saturate(0.6); }
+    @keyframes wiggle { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    .wiggle { animation: wiggle 2.4s ease-in-out infinite; }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.25s ease-out; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-base-200 min-h-screen" x-data="app()" x-cloak>
+
+  <!-- ============ Prototype controls (not part of the product) ============ -->
+  <div class="fixed top-16 right-2 z-[60]">
+    <details class="dropdown dropdown-end">
+      <summary class="btn btn-xs btn-neutral">Prototype</summary>
+      <div class="dropdown-content mt-2 w-64 rounded-box bg-base-100 p-3 shadow-lg space-y-3 text-sm">
+        <div>
+          <p class="font-semibold mb-1">Friday state</p>
+          <div class="join w-full">
+            <button class="btn btn-xs join-item flex-1" :class="phase==='waiting' && 'btn-primary'" @click="phase='waiting'">Waiting</button>
+            <button class="btn btn-xs join-item flex-1" :class="phase==='open' && 'btn-primary'" @click="phase='open'">Open</button>
+            <button class="btn btn-xs join-item flex-1" :class="phase==='closed' && 'btn-primary'" @click="phase='closed'">Closed</button>
+          </div>
+        </div>
+        <label class="flex items-center justify-between">
+          <span class="font-semibold">Logged in as admin</span>
+          <input type="checkbox" class="toggle toggle-sm toggle-primary" x-model="isAdmin">
+        </label>
+        <label class="flex items-center justify-between">
+          <span class="font-semibold">Show login error</span>
+          <input type="checkbox" class="toggle toggle-sm" x-model="loginError">
+        </label>
+        <button class="btn btn-xs w-full" @click="page='login'">Go to login</button>
+      </div>
+    </details>
+  </div>
+
+  <!-- ============ Screen: Login ============ -->
+  <main x-show="page === 'login'" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-sm">
+      <div class="text-center mb-6">
+        <div class="text-5xl wiggle inline-block" aria-hidden="true">🎉</div>
+        <h1 class="font-display text-3xl font-extrabold mt-2">Showoff Friday</h1>
+        <p class="text-base-content/70">Show what you made this week.</p>
+      </div>
+      <form class="card bg-base-100 shadow-sm" @submit.prevent="loginError ? null : go('friday')">
+        <div class="card-body gap-3">
+          <div x-show="loginError" role="alert" class="alert alert-error alert-soft text-sm">
+            Those details don't match an account.
+          </div>
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Email</legend>
+            <input type="email" class="input w-full" value="sam@team.example" autocomplete="username">
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Password</legend>
+            <input type="password" class="input w-full" value="password" autocomplete="current-password">
+          </fieldset>
+          <button class="btn btn-primary w-full mt-2">Log in</button>
+          <p class="text-xs text-center text-base-content/60">No account? Ask an admin. Forgot your password? An admin can reset it.</p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ============ App shell ============ -->
+  <div x-show="page !== 'login'" class="pb-24 md:pb-10">
+
+    <!-- Header -->
+    <header class="navbar bg-base-100/90 backdrop-blur sticky top-0 z-40 border-b border-base-300 px-3 md:px-6">
+      <div class="flex-1 gap-6 flex items-center">
+        <button class="font-display text-xl font-extrabold flex items-center gap-2" @click="go('friday')">
+          <span aria-hidden="true">🎉</span> Showoff Friday
+        </button>
+        <nav class="hidden md:flex gap-1" aria-label="Main">
+          <button class="btn btn-ghost btn-sm" :class="navActive('friday') && 'btn-active'" @click="go('friday')">This Friday</button>
+          <button class="btn btn-ghost btn-sm" :class="navActive('teasers') && 'btn-active'" @click="go('teasers')">Teasers</button>
+          <button class="btn btn-ghost btn-sm" :class="navActive('archive') && 'btn-active'" @click="go('archive')">Archive</button>
+          <button class="btn btn-ghost btn-sm" :class="navActive('hall') && 'btn-active'" @click="go('hall')">Hall of Fame</button>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="btn btn-primary btn-sm hidden md:inline-flex" @click="openPost()">+ Post a project</button>
+        <div class="dropdown dropdown-end">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-circle" aria-label="Your menu">
+            <span class="text-2xl" x-text="me.avatar"></span>
+          </div>
+          <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-52 p-2 shadow-lg z-50">
+            <li class="menu-title" x-text="me.name"></li>
+            <li><button @click="openProfile(me.id)">My profile</button></li>
+            <li><button @click="go('settings')">Settings</button></li>
+            <li x-show="isAdmin"><button @click="go('admin')">Admin</button></li>
+            <li><button @click="go('login')">Log out</button></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4 md:px-6 pt-4 md:pt-8">
+
+      <!-- ============ Screen: This Friday (waiting / open / closed) ============ -->
+      <section x-show="page === 'friday'">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+          <div>
+            <p class="text-sm text-base-content/60">This week</p>
+            <h1 class="font-display text-3xl md:text-4xl font-extrabold">Friday #6 · 13 Nov</h1>
+          </div>
+          <span class="badge badge-lg"
+            :class="{'badge-secondary': phase==='waiting', 'badge-success': phase==='open', 'badge-neutral': phase==='closed'}"
+            x-text="{waiting: 'Reveal on Friday', open: 'Voting open', closed: 'Results are in'}[phase]"></span>
+        </div>
+
+        <!-- Waiting: before the Friday reveal -->
+        <div x-show="phase === 'waiting'" class="space-y-6">
+          <div class="card bg-base-100 shadow-sm overflow-hidden">
+            <div class="card-body items-center text-center gap-4">
+              <div class="flex -space-x-6" aria-hidden="true">
+                <template x-for="i in 5" :key="i">
+                  <div class="w-20 h-24 rounded-box shadow-md border-4 border-base-100 flex items-center justify-center text-3xl"
+                    :style="`background:${['#ffe3d6','#dfe7ff','#d9f5ee','#fff1c7','#f2e0ff'][i-1]}; transform: rotate(${(i-3)*6}deg)`">🎁</div>
+                </template>
+              </div>
+              <h2 class="font-display text-2xl font-extrabold"><span x-text="hiddenCount"></span> projects are waiting…</h2>
+              <p class="text-base-content/70">They unwrap on <strong>Friday 13 Nov at 00:00</strong>. That is in 1 day 6 hours.</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button class="btn btn-primary" @click="openPost()">+ Post a project</button>
+                <button class="btn btn-ghost" @click="go('teasers')">See teasers</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="font-display text-xl font-bold mb-3">Your projects for this Friday</h2>
+            <p class="text-sm text-base-content/60 mb-3">Only you can see these until the reveal.</p>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <template x-for="p in currentProjects.filter(p => p.authorId === me.id)" :key="p.id">
+                <div class="card bg-base-100 shadow-sm">
+                  <figure class="h-32 text-5xl" :style="`background:${p.bg}`"><span x-text="p.emoji" aria-hidden="true"></span></figure>
+                  <div class="card-body p-4">
+                    <h3 class="font-bold" x-text="p.title"></h3>
+                    <p class="text-sm text-base-content/70" x-text="p.tagline"></p>
+                    <div class="card-actions justify-end">
+                      <button class="btn btn-sm btn-ghost" @click="openProject(p.id)">View</button>
+                      <button class="btn btn-sm" @click="openPost(p.id)">Edit</button>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open: projects revealed, reactions and voting -->
+        <div x-show="phase === 'open'" class="space-y-6">
+          <div class="card bg-base-100 shadow-sm">
+            <div class="card-body p-4 md:p-6 flex-col md:flex-row md:items-center gap-4">
+              <div class="flex-1">
+                <h2 class="font-display text-xl font-bold">Vote for your favourites</h2>
+                <p class="text-sm text-base-content/70">Voting closes <strong>Sunday 15 Nov at 23:59</strong>. Votes are anonymous and final.</p>
+                <progress class="progress progress-primary w-full mt-3" :value="Object.keys(votes).length" :max="categories.filter(c=>c.active).length"></progress>
+                <p class="text-xs text-base-content/60 mt-1">
+                  You voted in <span x-text="Object.keys(votes).length"></span> of <span x-text="categories.filter(c=>c.active).length"></span> categories ·
+                  Team turnout: <span x-text="turnout"></span> of 16 voted
+                </p>
+              </div>
+              <button class="btn btn-primary" @click="go('vote')"
+                x-text="Object.keys(votes).length === categories.filter(c=>c.active).length ? 'See your votes' : 'Cast your votes'"></button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by tag">
+            <button class="btn btn-sm" :class="tagFilter===null && 'btn-neutral'" @click="tagFilter=null">All</button>
+            <template x-for="t in tags" :key="t">
+              <button class="btn btn-sm" :class="tagFilter===t && 'btn-neutral'" @click="tagFilter=t" x-text="t"></button>
+            </template>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <template x-for="p in currentProjects.filter(p => !tagFilter || p.tags.includes(tagFilter))" :key="p.id">
+              <article class="card bg-base-100 shadow-sm hover:shadow-md transition cursor-pointer" @click="openProject(p.id)">
+                <figure class="h-40 text-6xl relative" :style="`background:${p.bg}`">
+                  <span x-text="p.emoji" aria-hidden="true"></span>
+                  <span x-show="p.authorId === me.id" class="badge badge-secondary absolute top-3 left-3">Yours</span>
+                  <span class="badge badge-ghost bg-base-100/80 absolute bottom-3 right-3 text-xs" x-text="`${p.images} photos`"></span>
+                </figure>
+                <div class="card-body p-4 gap-2">
+                  <h3 class="font-bold text-lg leading-tight" x-text="p.title"></h3>
+                  <p class="text-sm text-base-content/70" x-text="p.tagline"></p>
+                  <div class="flex items-center gap-2 text-sm">
+                    <span x-text="member(p.authorId).avatar" aria-hidden="true"></span>
+                    <span x-text="member(p.authorId).name"></span>
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    <template x-for="r in reactionTypes" :key="r.key">
+                      <span x-show="p.reactions[r.key] > 0" class="badge badge-sm badge-ghost" :aria-label="`${r.label}: ${p.reactions[r.key]}`">
+                        <span x-text="r.emoji" aria-hidden="true"></span><span x-text="p.reactions[r.key]"></span>
+                      </span>
+                    </template>
+                  </div>
+                </div>
+              </article>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Results block: Friday (closed) and Archive › Edition ============ -->
+      <section x-show="(page === 'friday' && phase === 'closed') || page === 'edition'" class="space-y-6">
+        <div x-show="page === 'edition'">
+          <button class="btn btn-ghost btn-sm -ml-2 mb-2" @click="go('archive')">← Archive</button>
+          <h1 class="font-display text-3xl font-extrabold" x-text="resultsEdition().label"></h1>
+        </div>
+        <div class="stats stats-vertical sm:stats-horizontal bg-base-100 shadow-sm w-full">
+          <div class="stat"><div class="stat-title">Projects</div><div class="stat-value" x-text="resultsEdition().projects"></div></div>
+          <div class="stat"><div class="stat-title">Turnout</div><div class="stat-value" x-text="`${resultsEdition().voted} / ${resultsEdition().members}`"></div><div class="stat-desc">members voted</div></div>
+          <div class="stat"><div class="stat-title">Reactions</div><div class="stat-value" x-text="resultsEdition().reactions"></div></div>
+        </div>
+        <div>
+          <h2 class="font-display text-2xl font-bold mb-3">Awards</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <template x-for="w in resultsEdition().winners" :key="w.categoryId">
+              <div class="card bg-base-100 shadow-sm" :class="category(w.categoryId).main && 'sm:col-span-2 border-2 border-secondary'">
+                <div class="card-body p-4 md:p-6">
+                  <div class="flex items-center gap-2">
+                    <span class="text-3xl" aria-hidden="true" x-text="category(w.categoryId).icon"></span>
+                    <div>
+                      <p class="font-display font-bold text-lg" x-text="category(w.categoryId).name"></p>
+                      <p class="text-xs text-base-content/60" x-show="w.projectIds.length > 1">Shared award (tie)</p>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-2 mt-2">
+                    <template x-for="pid in w.projectIds" :key="pid">
+                      <button class="flex items-center gap-3 text-left rounded-box p-2 hover:bg-base-200" @click="openProject(pid)">
+                        <span class="w-12 h-12 rounded-field flex items-center justify-center text-2xl" :style="`background:${project(pid).bg}`" x-text="project(pid).emoji" aria-hidden="true"></span>
+                        <span>
+                          <span class="font-semibold block" x-text="project(pid).title"></span>
+                          <span class="text-sm text-base-content/70" x-text="`by ${member(project(pid).authorId).name} · ${w.votes} votes`"></span>
+                        </span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+        <div>
+          <h2 class="font-display text-2xl font-bold mb-3">All projects</h2>
+          <ul class="list bg-base-100 rounded-box shadow-sm">
+            <template x-for="p in currentProjects" :key="p.id">
+              <li class="list-row cursor-pointer hover:bg-base-200" @click="openProject(p.id)">
+                <div class="w-12 h-12 rounded-field flex items-center justify-center text-2xl" :style="`background:${p.bg}`" x-text="p.emoji" aria-hidden="true"></div>
+                <div>
+                  <div class="font-semibold" x-text="p.title"></div>
+                  <div class="text-xs text-base-content/60" x-text="member(p.authorId).name"></div>
+                </div>
+                <div class="text-sm text-base-content/70" x-text="`${totalReactions(p)} reactions`"></div>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Screen: Project detail ============ -->
+      <section x-show="page === 'project'" class="max-w-3xl mx-auto">
+        <template x-if="project(currentId)">
+          <div class="space-y-5">
+            <button class="btn btn-ghost btn-sm -ml-2" @click="go('friday')">← Friday #6</button>
+
+            <div class="relative">
+              <div class="rounded-box h-64 md:h-96 flex items-center justify-center text-8xl" :style="`background:${project(currentId).bg}`">
+                <span x-text="project(currentId).emoji" aria-hidden="true"></span>
+              </div>
+              <div class="flex justify-center gap-2 mt-3" role="group" aria-label="Photos">
+                <template x-for="i in project(currentId).images" :key="i">
+                  <button class="w-3 h-3 rounded-full" :class="slide===i ? 'bg-primary' : 'bg-base-300'" @click="slide=i" :aria-label="`Photo ${i}`"></button>
+                </template>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h1 class="font-display text-3xl font-extrabold" x-text="project(currentId).title"></h1>
+                <p class="text-lg text-base-content/70" x-text="project(currentId).tagline"></p>
+              </div>
+              <div x-show="project(currentId).authorId === me.id && phase !== 'closed'" class="flex gap-2">
+                <button class="btn btn-sm" @click="openPost(currentId)">Edit</button>
+                <button class="btn btn-sm btn-error btn-outline" @click="modal='deleteProject'">Delete</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button class="flex items-center gap-2" @click="openProfile(project(currentId).authorId)">
+                <span class="text-2xl" x-text="member(project(currentId).authorId).avatar" aria-hidden="true"></span>
+                <span class="font-semibold link link-hover" x-text="member(project(currentId).authorId).name"></span>
+              </button>
+              <span class="text-base-content/40">·</span>
+              <span class="text-sm text-base-content/60">Friday #6 · 13 Nov</span>
+              <template x-for="t in project(currentId).tags" :key="t"><span class="badge badge-outline" x-text="t"></span></template>
+            </div>
+
+            <div x-show="phase === 'closed' && awardsFor(currentId).length" class="flex flex-wrap gap-2">
+              <template x-for="c in awardsFor(currentId)" :key="c.id">
+                <span class="badge badge-secondary badge-lg"><span aria-hidden="true" x-text="c.icon"></span> <span x-text="c.name"></span></span>
+              </template>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <template x-for="l in project(currentId).links" :key="l.label">
+                <a href="#" class="btn btn-sm btn-outline" @click.prevent x-text="`${l.label} ↗`"></a>
+              </template>
+            </div>
+
+            <article class="card bg-base-100 shadow-sm">
+              <div class="card-body prose max-w-none">
+                <template x-for="para in project(currentId).story" :key="para">
+                  <p x-text="para"></p>
+                </template>
+              </div>
+            </article>
+
+            <div class="card bg-base-100 shadow-sm">
+              <div class="card-body p-4 gap-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-bold">Reactions</h2>
+                  <span class="text-xs text-base-content/60">Anonymous. Nobody can see who reacted.</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <template x-for="r in reactionTypes" :key="r.key">
+                    <button class="btn btn-sm gap-1"
+                      :class="myReactions[currentId]?.includes(r.key) ? 'btn-primary' : 'btn-outline border-base-300'"
+                      :disabled="project(currentId).authorId === me.id || phase === 'waiting'"
+                      :aria-pressed="myReactions[currentId]?.includes(r.key) ? 'true' : 'false'"
+                      :aria-label="`${r.label}, ${project(currentId).reactions[r.key]}`"
+                      @click="toggleReaction(currentId, r.key)">
+                      <span aria-hidden="true" x-text="r.emoji"></span>
+                      <span x-text="r.label" class="hidden sm:inline"></span>
+                      <span class="font-bold" x-text="project(currentId).reactions[r.key]"></span>
+                    </button>
+                  </template>
+                </div>
+                <p x-show="project(currentId).authorId === me.id" class="text-xs text-base-content/60">You can't react to your own project.</p>
+              </div>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- ============ Screen: Vote ============ -->
+      <section x-show="page === 'vote'" class="max-w-3xl mx-auto space-y-5">
+        <button class="btn btn-ghost btn-sm -ml-2" @click="go('friday')">← Friday #6</button>
+        <h1 class="font-display text-3xl font-extrabold">Cast your votes</h1>
+        <p class="text-base-content/70">One vote per award. You can't vote for your own project. Votes are anonymous and final.</p>
+
+        <div role="tablist" class="tabs tabs-box bg-base-100 overflow-x-auto flex-nowrap">
+          <template x-for="c in categories.filter(c=>c.active)" :key="c.id">
+            <button role="tab" class="tab whitespace-nowrap gap-1" :class="voteCat===c.id && 'tab-active'" @click="voteCat=c.id; votePick=null">
+              <span aria-hidden="true" x-text="votes[c.id] ? '✓' : c.icon"></span><span x-text="c.name"></span>
+            </button>
+          </template>
+        </div>
+
+        <template x-if="category(voteCat)">
+          <div class="space-y-3">
+            <div>
+              <h2 class="font-display text-xl font-bold" x-text="category(voteCat).name"></h2>
+              <p class="text-sm text-base-content/70" x-text="category(voteCat).description"></p>
+            </div>
+            <div x-show="votes[voteCat]" class="alert alert-success alert-soft">
+              <span>Vote cast for <strong x-text="project(votes[voteCat])?.title"></strong>. Votes are final.</span>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <template x-for="p in currentProjects" :key="p.id">
+                <label class="card bg-base-100 border-2 cursor-pointer"
+                  :class="{'border-primary': (votes[voteCat] || votePick) === p.id, 'border-transparent': (votes[voteCat] || votePick) !== p.id, 'opacity-50 cursor-not-allowed': p.authorId === me.id || votes[voteCat]}">
+                  <div class="card-body p-3 flex-row items-center gap-3">
+                    <input type="radio" name="vote" class="radio radio-primary" :value="p.id" x-model.number="votePick"
+                      :disabled="p.authorId === me.id || !!votes[voteCat]" :checked="votes[voteCat] === p.id">
+                    <span class="w-12 h-12 rounded-field flex items-center justify-center text-2xl shrink-0" :style="`background:${p.bg}`" x-text="p.emoji" aria-hidden="true"></span>
+                    <span class="min-w-0">
+                      <span class="font-semibold block truncate" x-text="p.title"></span>
+                      <span class="text-xs text-base-content/60" x-text="p.authorId === me.id ? 'Your project' : member(p.authorId).name"></span>
+                    </span>
+                  </div>
+                </label>
+              </template>
+            </div>
+            <div class="flex justify-end" x-show="!votes[voteCat]">
+              <button class="btn btn-primary" :disabled="!votePick" @click="modal='confirmVote'">Cast vote</button>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- ============ Screen: Post / edit project ============ -->
+      <section x-show="page === 'post'" class="max-w-2xl mx-auto space-y-5">
+        <button class="btn btn-ghost btn-sm -ml-2" @click="go('friday')">← Back</button>
+        <h1 class="font-display text-3xl font-extrabold" x-text="editingId ? 'Edit project' : 'Post a project'"></h1>
+        <div class="alert alert-info alert-soft text-sm">
+          <span x-text="editingId ? 'This project is in Friday #6 · 13 Nov. You can edit it until voting closes.' : 'This joins Friday #6 · 13 Nov. Other members see it at the Friday reveal.'"></span>
+        </div>
+
+        <form class="card bg-base-100 shadow-sm" @submit.prevent="saveProject()">
+          <div class="card-body gap-4">
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Title</legend>
+              <input class="input w-full" maxlength="80" x-model="form.title" placeholder="Plant-o-meter" :class="formErrors.title && 'input-error'">
+              <p class="label text-error" x-show="formErrors.title">Give your project a title.</p>
+            </fieldset>
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Tagline</legend>
+              <input class="input w-full" maxlength="120" x-model="form.tagline" placeholder="One line that makes people curious">
+              <p class="label" x-text="`${form.tagline.length}/120`"></p>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Photos (up to 4)</legend>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <template x-for="(img, i) in form.images" :key="i">
+                  <div class="relative aspect-square rounded-box flex flex-col items-center justify-center text-center text-xs p-2"
+                    :style="img.state==='done' ? `background:${img.bg}` : ''" :class="img.state!=='done' && 'bg-base-200'">
+                    <template x-if="img.state==='shrinking'">
+                      <div class="flex flex-col items-center gap-1"><span class="loading loading-spinner"></span><span x-text="`Shrinking ${img.from}…`"></span></div>
+                    </template>
+                    <template x-if="img.state==='done'">
+                      <span class="badge badge-sm bg-base-100/90 absolute bottom-2 left-2" x-text="img.size"></span>
+                    </template>
+                    <template x-if="img.state==='error'">
+                      <span class="text-error">That file is not a photo. Use JPEG, PNG or WebP.</span>
+                    </template>
+                    <button type="button" class="btn btn-xs btn-circle absolute top-1 right-1" @click="form.images.splice(i,1)" aria-label="Remove photo">✕</button>
+                  </div>
+                </template>
+                <button type="button" x-show="form.images.length < 4" class="aspect-square rounded-box border-2 border-dashed border-base-300 flex flex-col items-center justify-center text-sm text-base-content/60 hover:border-primary hover:text-primary" @click="addImage()">
+                  <span class="text-2xl" aria-hidden="true">＋</span>Add photo
+                </button>
+              </div>
+              <p class="label">Photos are made smaller on your phone before upload (max 300 KB each). Location data is removed.</p>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Story</legend>
+              <div role="tablist" class="tabs tabs-border">
+                <button type="button" role="tab" class="tab" :class="!storyPreview && 'tab-active'" @click="storyPreview=false">Write</button>
+                <button type="button" role="tab" class="tab" :class="storyPreview && 'tab-active'" @click="storyPreview=true">Preview</button>
+              </div>
+              <textarea x-show="!storyPreview" class="textarea w-full h-40" x-model="form.story" placeholder="What did you make? Why? What went wrong?"></textarea>
+              <div x-show="storyPreview" class="prose max-w-none p-3 bg-base-200 rounded-field min-h-40" x-text="form.story || 'Nothing to preview yet.'"></div>
+              <p class="label">Simple Markdown works: **bold**, *italic*, lists, links.</p>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Links (optional)</legend>
+              <div class="grid gap-2">
+                <label class="input w-full"><span class="label w-14">Repo</span><input type="url" x-model="form.repo" placeholder="https://"></label>
+                <label class="input w-full"><span class="label w-14">Demo</span><input type="url" x-model="form.demo" placeholder="https://"></label>
+                <label class="input w-full"><span class="label w-14">Video</span><input type="url" x-model="form.video" placeholder="https://"></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Tags (up to 3)</legend>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="t in tags" :key="t">
+                  <button type="button" class="btn btn-sm" :class="form.tags.includes(t) ? 'btn-neutral' : 'btn-outline border-base-300'"
+                    :aria-pressed="form.tags.includes(t)" @click="toggleTag(t)" x-text="t"></button>
+                </template>
+              </div>
+            </fieldset>
+
+            <div class="card-actions justify-between pt-2">
+              <button type="button" x-show="editingId" class="btn btn-error btn-outline" @click="modal='deleteProject'">Delete</button>
+              <span x-show="!editingId"></span>
+              <div class="flex gap-2">
+                <button type="button" class="btn btn-ghost" @click="go('friday')">Cancel</button>
+                <button class="btn btn-primary" x-text="editingId ? 'Save changes' : 'Post project'"></button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ Screen: Teasers ============ -->
+      <section x-show="page === 'teasers'" class="max-w-2xl mx-auto space-y-5">
+        <div>
+          <h1 class="font-display text-3xl font-extrabold">What I'm tinkering on</h1>
+          <p class="text-base-content/70">Short teasers about unfinished things. Post any time.</p>
+        </div>
+
+        <form class="card bg-base-100 shadow-sm" @submit.prevent="postTeaser()">
+          <div class="card-body p-4 gap-3">
+            <div class="flex gap-3">
+              <span class="text-3xl" x-text="me.avatar" aria-hidden="true"></span>
+              <textarea class="textarea w-full" rows="2" maxlength="140" x-model="teaserText" placeholder="Soldering a tiny clock that only shows Fridays…" aria-label="Teaser text"></textarea>
+            </div>
+            <div class="flex items-center justify-between">
+              <button type="button" class="btn btn-sm btn-ghost" @click="teaserImage=!teaserImage" x-text="teaserImage ? '✓ Photo added' : '+ Photo'"></button>
+              <div class="flex items-center gap-3">
+                <span class="text-xs" :class="teaserText.length > 130 ? 'text-warning' : 'text-base-content/60'" x-text="`${teaserText.length}/140`"></span>
+                <button class="btn btn-primary btn-sm" :disabled="!teaserText.trim()">Post teaser</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="space-y-3">
+          <template x-for="t in teasers" :key="t.id">
+            <div class="card bg-base-100 shadow-sm">
+              <div class="card-body p-4 gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl" x-text="member(t.authorId).avatar" aria-hidden="true"></span>
+                  <button class="font-semibold link link-hover" @click="openProfile(t.authorId)" x-text="member(t.authorId).name"></button>
+                  <span class="text-xs text-base-content/50" x-text="t.when"></span>
+                  <div class="ml-auto dropdown dropdown-end" x-show="t.authorId === me.id">
+                    <div tabindex="0" role="button" class="btn btn-ghost btn-xs" aria-label="Teaser options">•••</div>
+                    <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-48 p-2 shadow z-10">
+                      <li><button @click="linkTeaserId=t.id; modal='linkTeaser'">Link to a project</button></li>
+                      <li><button class="text-error" @click="teasers = teasers.filter(x => x.id !== t.id); toast('Teaser deleted')">Delete</button></li>
+                    </ul>
+                  </div>
+                </div>
+                <p x-text="t.text"></p>
+                <div x-show="t.image" class="h-40 rounded-field flex items-center justify-center text-5xl" :style="`background:${t.bg}`"><span x-text="t.emoji" aria-hidden="true"></span></div>
+                <button x-show="t.projectId" class="badge badge-accent gap-1 self-start" @click="openProject(t.projectId)">
+                  Became: <span x-text="project(t.projectId)?.title"></span> →
+                </button>
+              </div>
+            </div>
+          </template>
+        </div>
+      </section>
+
+      <!-- ============ Screen: Archive ============ -->
+      <section x-show="page === 'archive'" class="max-w-3xl mx-auto space-y-5">
+        <div class="flex items-end justify-between">
+          <h1 class="font-display text-3xl font-extrabold">Archive</h1>
+          <button class="btn btn-sm btn-ghost md:hidden" @click="go('hall')">Hall of Fame →</button>
+        </div>
+        <ul class="space-y-3">
+          <template x-for="e in archive" :key="e.id">
+            <li>
+              <button x-show="!e.skipped" class="card bg-base-100 shadow-sm w-full text-left hover:shadow-md" @click="editionId=e.id; go('edition')">
+                <div class="card-body p-4 gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display text-lg font-bold" x-text="e.label"></span>
+                    <span class="text-sm text-base-content/60" x-text="`${e.projects} projects · ${e.voted} of ${e.members} voted`"></span>
+                  </div>
+                  <p class="text-sm"><span aria-hidden="true">🏆</span> Maker of the Week: <strong x-text="e.makerTitle"></strong> by <span x-text="e.makerName"></span></p>
+                </div>
+              </button>
+              <div x-show="e.skipped" class="card bg-base-100/50 border border-dashed border-base-300 w-full">
+                <div class="card-body p-4 flex-row items-center justify-between">
+                  <span class="text-base-content/60" x-text="e.label"></span>
+                  <span class="badge badge-ghost">Skipped · holiday</span>
+                </div>
+              </div>
+            </li>
+          </template>
+        </ul>
+      </section>
+
+      <!-- ============ Screen: Hall of Fame ============ -->
+      <section x-show="page === 'hall'" class="max-w-3xl mx-auto space-y-6">
+        <h1 class="font-display text-3xl font-extrabold">Hall of Fame</h1>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <template x-for="(h, i) in hallTop" :key="h.id">
+            <button class="card bg-base-100 shadow-sm text-center" :class="i===0 && 'border-2 border-secondary'" @click="openProfile(h.id)">
+              <div class="card-body items-center p-4">
+                <span class="text-xs font-bold text-base-content/50" x-text="['1st','2nd','3rd'][i]"></span>
+                <span class="text-5xl" x-text="member(h.id).avatar" aria-hidden="true"></span>
+                <span class="font-bold" x-text="member(h.id).name"></span>
+                <span class="text-sm text-base-content/70" x-text="`${h.awards} awards · ${h.makers} × Maker of the Week`"></span>
+              </div>
+            </button>
+          </template>
+        </div>
+        <div>
+          <h2 class="font-display text-xl font-bold mb-3">Maker of the Week winners</h2>
+          <ul class="timeline timeline-vertical timeline-compact">
+            <template x-for="(e, i) in archive.filter(e => !e.skipped)" :key="e.id">
+              <li>
+                <hr x-show="i > 0">
+                <div class="timeline-middle" aria-hidden="true">🏆</div>
+                <div class="timeline-end timeline-box">
+                  <span class="text-xs text-base-content/60 block" x-text="e.label"></span>
+                  <strong x-text="e.makerTitle"></strong> · <span x-text="e.makerName"></span>
+                </div>
+                <hr>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Screen: Profile ============ -->
+      <section x-show="page === 'profile'" class="max-w-3xl mx-auto space-y-6">
+        <template x-if="member(profileId)">
+          <div class="space-y-6">
+            <div class="flex items-center gap-4">
+              <span class="text-6xl" x-text="member(profileId).avatar" aria-hidden="true"></span>
+              <div>
+                <h1 class="font-display text-3xl font-extrabold" x-text="member(profileId).name"></h1>
+                <p class="text-sm text-base-content/60">Member since Friday #1</p>
+              </div>
+              <button x-show="profileId === me.id" class="btn btn-sm ml-auto" @click="go('settings')">Edit profile</button>
+            </div>
+            <div class="stats stats-vertical sm:stats-horizontal bg-base-100 shadow-sm w-full">
+              <div class="stat"><div class="stat-figure text-2xl" aria-hidden="true">🔥</div><div class="stat-title">Show streak</div><div class="stat-value">4</div><div class="stat-desc">Fridays in a row</div></div>
+              <div class="stat"><div class="stat-figure text-2xl" aria-hidden="true">🗳️</div><div class="stat-title">Voter streak</div><div class="stat-value">5</div><div class="stat-desc">Fridays in a row</div></div>
+              <div class="stat"><div class="stat-figure text-2xl" aria-hidden="true">🏆</div><div class="stat-title">Awards</div><div class="stat-value">3</div></div>
+            </div>
+            <div>
+              <h2 class="font-display text-xl font-bold mb-3">Badges</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <template x-for="b in badges" :key="b.key">
+                  <div class="card bg-base-100 shadow-sm" :class="!b.earned && 'opacity-50'">
+                    <div class="card-body p-3 items-center text-center gap-1">
+                      <span class="text-3xl" :class="!b.earned && 'grayscale'" x-text="b.icon" aria-hidden="true"></span>
+                      <span class="font-semibold text-sm" x-text="b.name"></span>
+                      <span class="text-xs text-base-content/60" x-text="b.earned ? b.how : `Locked: ${b.how}`"></span>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+            <div>
+              <h2 class="font-display text-xl font-bold mb-3">Awards won</h2>
+              <ul class="list bg-base-100 rounded-box shadow-sm">
+                <li class="list-row"><span aria-hidden="true">🏆</span><div><div class="font-semibold">Maker of the Week</div><div class="text-xs text-base-content/60">Friday #4 · Desk Fan Mod</div></div></li>
+                <li class="list-row"><span aria-hidden="true">🌀</span><div><div class="font-semibold">Most Chaotic</div><div class="text-xs text-base-content/60">Friday #3 · Self-Stirring Mug</div></div></li>
+                <li class="list-row"><span aria-hidden="true">🎨</span><div><div class="font-semibold">Most Beautiful (shared)</div><div class="text-xs text-base-content/60">Friday #1 · Resin Coasters</div></div></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="font-display text-xl font-bold mb-3">Projects</h2>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <template x-for="p in currentProjects.filter(p => p.authorId === profileId).concat(pastProjects)" :key="p.id + '-' + p.title">
+                  <div class="card bg-base-100 shadow-sm card-side">
+                    <figure class="w-20 text-3xl shrink-0" :style="`background:${p.bg}`"><span x-text="p.emoji" aria-hidden="true"></span></figure>
+                    <div class="card-body p-3"><span class="font-semibold" x-text="p.title"></span><span class="text-xs text-base-content/60" x-text="p.edition || 'Friday #6'"></span></div>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- ============ Screen: Settings (own account) ============ -->
+      <section x-show="page === 'settings'" class="max-w-xl mx-auto space-y-5">
+        <h1 class="font-display text-3xl font-extrabold">Settings</h1>
+        <div role="tablist" class="tabs tabs-box bg-base-100">
+          <button role="tab" class="tab" :class="settingsTab==='profile' && 'tab-active'" @click="settingsTab='profile'">Profile</button>
+          <button role="tab" class="tab" :class="settingsTab==='password' && 'tab-active'" @click="settingsTab='password'">Password</button>
+        </div>
+
+        <form x-show="settingsTab==='profile'" class="card bg-base-100 shadow-sm" @submit.prevent="toast('Saved')">
+          <div class="card-body gap-4">
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Avatar</legend>
+              <div class="flex items-center gap-4">
+                <span class="w-16 h-16 rounded-full bg-base-200 flex items-center justify-center text-4xl" x-text="me.avatar" aria-hidden="true"></span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-sm" @click="modal='avatar'">Pick an emoji</button>
+                  <button type="button" class="btn btn-sm btn-ghost" @click="toast('Photo shrunk to 84 KB and saved')">Upload a photo</button>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Name</legend>
+              <input class="input w-full" x-model="me.name">
+            </fieldset>
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Email</legend>
+              <input class="input w-full" value="sam@team.example" disabled>
+              <p class="label">Ask an admin to change your email.</p>
+            </fieldset>
+            <div class="card-actions justify-end"><button class="btn btn-primary">Save</button></div>
+          </div>
+        </form>
+
+        <form x-show="settingsTab==='password'" class="card bg-base-100 shadow-sm" @submit.prevent="toast('Password changed')">
+          <div class="card-body gap-4">
+            <fieldset class="fieldset"><legend class="fieldset-legend">Current password</legend><input type="password" class="input w-full" autocomplete="current-password"></fieldset>
+            <fieldset class="fieldset"><legend class="fieldset-legend">New password</legend><input type="password" class="input w-full" autocomplete="new-password"><p class="label">At least 10 characters.</p></fieldset>
+            <fieldset class="fieldset"><legend class="fieldset-legend">Confirm new password</legend><input type="password" class="input w-full" autocomplete="new-password"></fieldset>
+            <p class="text-xs text-base-content/60">Changing your password logs you out on your other devices.</p>
+            <div class="card-actions justify-end"><button class="btn btn-primary">Change password</button></div>
+          </div>
+        </form>
+
+        <div class="md:hidden flex flex-col gap-2">
+          <button class="btn btn-ghost justify-start" @click="openProfile(me.id)">My profile</button>
+          <button class="btn btn-ghost justify-start" @click="go('hall')">Hall of Fame</button>
+          <button x-show="isAdmin" class="btn btn-ghost justify-start" @click="go('admin')">Admin</button>
+          <button class="btn btn-ghost justify-start text-error" @click="go('login')">Log out</button>
+        </div>
+      </section>
+
+      <!-- ============ Screen: Admin ============ -->
+      <section x-show="page === 'admin'" class="space-y-5">
+        <div class="flex items-center gap-2">
+          <h1 class="font-display text-3xl font-extrabold">Admin</h1>
+          <span class="badge badge-neutral">Admins only</span>
+        </div>
+        <div role="tablist" class="tabs tabs-box bg-base-100 w-fit">
+          <button role="tab" class="tab" :class="adminTab==='members' && 'tab-active'" @click="adminTab='members'">Members</button>
+          <button role="tab" class="tab" :class="adminTab==='awards' && 'tab-active'" @click="adminTab='awards'">Awards</button>
+          <button role="tab" class="tab" :class="adminTab==='fridays' && 'tab-active'" @click="adminTab='fridays'">Fridays</button>
+        </div>
+
+        <!-- Admin › Members -->
+        <div x-show="adminTab==='members'" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter members">
+              <template x-for="f in [['all','All'],['member','Members'],['admin','Admins'],['inactive','Deactivated']]" :key="f[0]">
+                <button class="btn btn-sm" :class="memberFilter===f[0] && 'btn-neutral'" @click="memberFilter=f[0]">
+                  <span x-text="f[1]"></span><span class="badge badge-sm" x-text="memberCount(f[0])"></span>
+                </button>
+              </template>
+            </div>
+            <button class="btn btn-primary btn-sm" @click="openMember(null)">+ Add member</button>
+          </div>
+          <ul class="list bg-base-100 rounded-box shadow-sm">
+            <template x-for="m in filteredMembers()" :key="m.id">
+              <li class="flex flex-wrap items-center gap-3 p-4 border-b border-base-200 last:border-0" :class="!m.active && 'opacity-50'">
+                <span class="text-3xl" x-text="m.avatar" aria-hidden="true"></span>
+                <div class="min-w-0 flex-1">
+                  <div class="font-semibold truncate"><span x-text="m.name"></span> <span x-show="m.id===me.id" class="badge badge-sm badge-ghost">You</span></div>
+                  <div class="text-xs text-base-content/60 truncate" x-text="m.email"></div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                  <select class="select select-sm w-28" x-model="m.role" :disabled="m.id===me.id" aria-label="Role" @change="toast(`${m.name} is now ${m.role === 'admin' ? 'an admin' : 'a member'}`)">
+                    <option value="member">Member</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                  <label class="flex items-center gap-1 text-xs">
+                    <input type="checkbox" class="toggle toggle-sm toggle-success" x-model="m.active" :disabled="m.id===me.id" @change="toast(m.active ? `${m.name} reactivated` : `${m.name} deactivated and logged out`)">
+                    <span x-text="m.active ? 'Active' : 'Deactivated'"></span>
+                  </label>
+                  <button class="btn btn-ghost btn-sm btn-square" @click="openMember(m)" :aria-label="`Edit ${m.name}`">✎</button>
+                  <button class="btn btn-ghost btn-sm btn-square" @click="resetFor=m; genPassword(); modal='reset'" :aria-label="`Reset password for ${m.name}`">🔑</button>
+                </div>
+              </li>
+            </template>
+          </ul>
+          <p class="text-xs text-base-content/60">Members post, react and vote. Admins also manage members, award categories and Fridays. You can't change your own role or deactivate yourself.</p>
+        </div>
+
+        <!-- Admin › Awards -->
+        <div x-show="adminTab==='awards'" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-base-content/70">Changes apply from the next Friday that hasn't opened yet.</p>
+            <button class="btn btn-primary btn-sm" @click="openCategory(null)">+ Add award</button>
+          </div>
+          <ul class="list bg-base-100 rounded-box shadow-sm">
+            <template x-for="c in categories" :key="c.id">
+              <li class="list-row items-center" :class="!c.active && 'opacity-50'">
+                <span class="text-3xl" x-text="c.icon" aria-hidden="true"></span>
+                <div>
+                  <div class="font-semibold"><span x-text="c.name"></span> <span x-show="c.main" class="badge badge-sm badge-secondary">Main award</span></div>
+                  <div class="text-xs text-base-content/60" x-text="c.description"></div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <label class="flex items-center gap-1 text-xs" x-show="!c.main">
+                    <input type="checkbox" class="toggle toggle-sm toggle-success" x-model="c.active">
+                    <span x-text="c.active ? 'On' : 'Off'"></span>
+                  </label>
+                  <button class="btn btn-ghost btn-sm btn-square" @click="openCategory(c)" :aria-label="`Edit ${c.name}`">✎</button>
+                </div>
+              </li>
+            </template>
+          </ul>
+        </div>
+
+        <!-- Admin › Fridays -->
+        <div x-show="adminTab==='fridays'" class="space-y-4">
+          <p class="text-sm text-base-content/70">Skip a Friday for a holiday. Its projects move to the next Friday.</p>
+          <ul class="list bg-base-100 rounded-box shadow-sm">
+            <template x-for="f in upcoming" :key="f.date">
+              <li class="list-row items-center">
+                <span class="text-2xl" aria-hidden="true" x-text="f.skipped ? '🏖️' : '📅'"></span>
+                <div>
+                  <div class="font-semibold" x-text="f.skipped ? `Fri ${f.date}` : `Friday #${f.n} · ${f.date}`"></div>
+                  <div class="text-xs text-base-content/60" x-text="f.skipped ? 'Skipped · holiday' : (f.current ? 'This week' : `${f.queued} projects waiting`)"></div>
+                </div>
+                <button class="btn btn-sm" :class="f.skipped ? 'btn-ghost' : 'btn-outline'" :disabled="f.current && phase !== 'waiting'"
+                  @click="skipFor=f; modal = f.skipped ? 'unskip' : 'skip'" x-text="f.skipped ? 'Undo skip' : 'Skip'"></button>
+              </li>
+            </template>
+          </ul>
+          <p class="text-xs text-base-content/60">A Friday can't be skipped once it has opened.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom tabs (phone) -->
+    <nav class="dock dock-md md:hidden bg-base-100 border-t border-base-300 z-40" aria-label="Main">
+      <button :class="navActive('friday') && 'dock-active text-primary'" @click="go('friday')"><span class="text-xl" aria-hidden="true">🎉</span><span class="dock-label">Friday</span></button>
+      <button :class="navActive('teasers') && 'dock-active text-primary'" @click="go('teasers')"><span class="text-xl" aria-hidden="true">💡</span><span class="dock-label">Teasers</span></button>
+      <button @click="openPost()" aria-label="Post a project"><span class="btn btn-primary btn-circle -mt-6 shadow-lg text-2xl">＋</span></button>
+      <button :class="navActive('archive') && 'dock-active text-primary'" @click="go('archive')"><span class="text-xl" aria-hidden="true">📚</span><span class="dock-label">Archive</span></button>
+      <button :class="navActive('settings') && 'dock-active text-primary'" @click="go('settings')"><span class="text-xl" x-text="me.avatar" aria-hidden="true"></span><span class="dock-label">Me</span></button>
+    </nav>
+  </div>
+
+  <!-- ============ Modals ============ -->
+  <!-- Member dialog (add / edit) -->
+  <div class="modal modal-bottom sm:modal-middle" :class="modal==='member' && 'modal-open'" role="dialog" aria-labelledby="member-title">
+    <form class="modal-box" @submit.prevent="saveMember()">
+      <h3 id="member-title" class="font-display text-xl font-bold" x-text="memberForm.id ? `Edit ${memberForm.name}` : 'Add member'"></h3>
+      <fieldset class="fieldset"><legend class="fieldset-legend">Full name</legend><input class="input w-full" x-model="memberForm.name" required></fieldset>
+      <fieldset class="fieldset"><legend class="fieldset-legend">Email</legend><input type="email" class="input w-full" x-model="memberForm.email" required>
+        <p class="label text-error" x-show="memberForm.email.toLowerCase()==='priya@team.example' && !memberForm.id">This email is already used.</p></fieldset>
+      <template x-if="!memberForm.id">
+        <div>
+          <fieldset class="fieldset"><legend class="fieldset-legend">Role</legend>
+            <div class="join"><button type="button" class="btn join-item" :class="memberForm.role==='member' && 'btn-neutral'" @click="memberForm.role='member'">Member</button>
+            <button type="button" class="btn join-item" :class="memberForm.role==='admin' && 'btn-neutral'" @click="memberForm.role='admin'">Admin</button></div>
+          </fieldset>
+          <fieldset class="fieldset"><legend class="fieldset-legend">Starting password</legend>
+            <div class="join w-full"><input class="input join-item w-full font-mono" x-model="generated"><button type="button" class="btn join-item" @click="genPassword()">Generate</button></div>
+            <p class="label">Give it to them in person.</p>
+          </fieldset>
+        </div>
+      </template>
+      <div class="modal-action">
+        <button type="button" class="btn btn-ghost" @click="modal=null">Cancel</button>
+        <button class="btn btn-primary" x-text="memberForm.id ? 'Save' : 'Add member'"></button>
+      </div>
+    </form>
+    <div class="modal-backdrop" @click="modal=null"></div>
+  </div>
+
+  <!-- Reset password dialog -->
+  <div class="modal modal-bottom sm:modal-middle" :class="modal==='reset' && 'modal-open'" role="dialog">
+    <form class="modal-box" @submit.prevent="modal=null; toast(`Password reset. ${resetFor?.name} is logged out everywhere.`)">
+      <h3 class="font-display text-xl font-bold">New password for <span x-text="resetFor?.name"></span></h3>
+      <fieldset class="fieldset">
+        <div class="join w-full"><input class="input join-item w-full font-mono" x-model="generated" aria-label="New password"><button type="button" class="btn join-item" @click="genPassword()">Generate</button></div>
+        <p class="label">Give it to them in person. Their open sessions end.</p>
+      </fieldset>
+      <div class="modal-action"><button type="button" class="btn btn-ghost" @click="modal=null">Cancel</button><button class="btn btn-primary">Save</button></div>
+    </form>
+    <div class="modal-backdrop" @click="modal=null"></div>
+  </div>
+
+  <!-- Award category dialog -->
+  <div class="modal modal-bottom sm:modal-middle" :class="modal==='category' && 'modal-open'" role="dialog">
+    <form class="modal-box" @submit.prevent="saveCategory()">
+      <h3 class="font-display text-xl font-bold" x-text="catForm.id ? 'Edit award' : 'Add award'"></h3>
+      <fieldset class="fieldset"><legend class="fieldset-legend">Icon</legend>
+        <div class="flex flex-wrap gap-2">
+          <template x-for="e in ['🏆','🌀','🧰','🎨','🤪','🐢','💎','🧪']" :key="e">
+            <button type="button" class="btn btn-square" :class="catForm.icon===e && 'btn-primary'" @click="catForm.icon=e" x-text="e"></button>
+          </template>
+        </div>
+      </fieldset>
+      <fieldset class="fieldset"><legend class="fieldset-legend">Name</legend><input class="input w-full" x-model="catForm.name" maxlength="40" required></fieldset>
+      <fieldset class="fieldset"><legend class="fieldset-legend">Short description</legend><input class="input w-full" x-model="catForm.description" maxlength="100"></fieldset>
+      <div class="modal-action"><button type="button" class="btn btn-ghost" @click="modal=null">Cancel</button><button class="btn btn-primary">Save</button></div>
+    </form>
+    <div class="modal-backdrop" @click="modal=null"></div>
+  </div>
+
+  <!-- Confirm vote -->
+  <div class="modal modal-bottom sm:modal-middle" :class="modal==='confirmVote' && 'modal-open'" role="dialog">
+    <div class="modal-box">
+      <h3 class="font-display text-xl font-bold">Vote for <span x-text="project(votePick)?.title"></span>?</h3>
+      <p class="py-3 text-base-content/70">For <strong x-text="category(voteCat)?.name"></strong>. You can't change it later. Nobody will know it was you.</p>
+      <div class="modal-action"><button class="btn btn-ghost" @click="modal=null">Not yet</button><button class="btn btn-primary" @click="castVote()">Cast vote</button></div>
+    </div>
+    <div class="modal-backdrop" @click="modal=null"></div>
+  </div>
+
+  <!-- Delete project -->
+  <div class="modal modal-bottom sm:modal-middle" :class="modal==='deleteProject' && 'modal-open'" role="dialog">
+    <div class="modal-box">
+      <h3 class="font-display text-xl font-bold">Delete this project?</h3>
+      <p class="py-3 text-base-content/70">Its photos, reactions and votes are removed too. This can't be undone.</p>
+      <div class="modal-action"><button class="btn btn-ghost" @click="modal=null">Keep it</button><button class="btn btn-error" @click="modal=null; toast('Project deleted'); go('friday')">Delete</button></div>
+    </div>
+    <div class="modal-backdrop" @click="modal=null"></div>
+  </div>
+
+  <!-- Skip / unskip a Friday -->
+  <div class="modal modal-bottom sm:modal-middle" :class="(modal==='skip' || modal==='unskip') && 'modal-open'" role="dialog">
+    <div class="modal-box">
+      <h3 class="font-display text-xl font-bold" x-text="modal==='skip' ? `Skip Fri ${skipFor?.date}?` : `Bring back Fri ${skipFor?.date}?`"></h3>
+      <p class="py-3 text-base-content/70" x-text="modal==='skip' ? `Its ${skipFor?.queued ?? 0} waiting projects move to the next Friday.` : 'Projects for that week will join it again.'"></p>
+      <div class="modal-action"><button class="btn btn-ghost" @click="modal=null">Cancel</button><button class="btn btn-primary" @click="toggleSkip()" x-text="modal==='skip' ? 'Skip Friday' : 'Undo skip'"></button></div>
+    </div>
+    <div class="modal-backdrop" @click="modal=null"></div>
+  </div>
+
+  <!-- Avatar emoji picker -->
+  <div class="modal modal-bottom sm:modal-middle" :class="modal==='avatar' && 'modal-open'" role="dialog">
+    <div class="modal-box">
+      <h3 class="font-display text-xl font-bold">Pick your avatar</h3>
+      <div class="grid grid-cols-6 gap-2 py-4">
+        <template x-for="e in avatarChoices" :key="e">
+          <button class="btn btn-square btn-lg text-2xl" :class="me.avatar===e && 'btn-primary'" @click="setAvatar(e)" x-text="e"></button>
+        </template>
+      </div>
+      <div class="modal-action"><button class="btn" @click="modal=null">Done</button></div>
+    </div>
+    <div class="modal-backdrop" @click="modal=null"></div>
+  </div>
+
+  <!-- Link teaser to project -->
+  <div class="modal modal-bottom sm:modal-middle" :class="modal==='linkTeaser' && 'modal-open'" role="dialog">
+    <div class="modal-box">
+      <h3 class="font-display text-xl font-bold">Which project did it become?</h3>
+      <ul class="menu w-full">
+        <template x-for="p in currentProjects.filter(p => p.authorId === me.id)" :key="p.id">
+          <li><button @click="linkTeaser(p.id)"><span x-text="p.emoji"></span><span x-text="p.title"></span></button></li>
+        </template>
+      </ul>
+      <div class="modal-action"><button class="btn btn-ghost" @click="modal=null">Cancel</button></div>
+    </div>
+    <div class="modal-backdrop" @click="modal=null"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast toast-top toast-center z-[70]" x-show="toastMsg" x-transition>
+    <div class="alert alert-success" role="status"><span x-text="toastMsg"></span></div>
+  </div>
+
+<script>
+function app() {
+  return {
+    // ---- navigation and UI state ----
+    page: 'friday',
+    phase: 'open',            // waiting | open | closed (prototype switch)
+    isAdmin: true,
+    loginError: false,
+    modal: null,
+    toastMsg: '',
+    currentId: 1, slide: 1,
+    profileId: 3,
+    editionId: 5,
+    editingId: null,
+    tagFilter: null,
+    settingsTab: 'profile',
+    adminTab: 'members',
+    memberFilter: 'all',
+    storyPreview: false,
+    voteCat: 1, votePick: null, votes: {}, turnout: 9,
+    teaserText: '', teaserImage: false, linkTeaserId: null,
+    resetFor: null, skipFor: null, generated: '',
+    memberForm: { id: null, name: '', email: '', role: 'member' },
+    catForm: { id: null, icon: '🏆', name: '', description: '' },
+    form: { title: '', tagline: '', story: '', repo: '', demo: '', video: '', tags: [], images: [] },
+    formErrors: {},
+
+    // ---- sample data ----
+    me: { id: 3, name: 'Sam Rivera', avatar: '🦊' },
+    avatarChoices: ['🦊','🐙','🦉','🐢','🦄','🐝','🌵','🍄','🚀','🎸','🧁','🤖'],
+    tags: ['hardware', 'code', 'art', 'cooking', '3D print', 'woodwork', 'music'],
+    reactionTypes: [
+      { key: 'fire', emoji: '🔥', label: 'Fire' },
+      { key: 'mind', emoji: '🤯', label: 'Mind-blown' },
+      { key: 'lol', emoji: '😂', label: 'Funny' },
+      { key: 'craft', emoji: '🛠️', label: 'Well made' },
+      { key: 'love', emoji: '❤️', label: 'Love it' },
+      { key: 'pretty', emoji: '🎨', label: 'Beautiful' },
+    ],
+    members: [
+      { id: 1, name: 'Priya Nair', email: 'priya@team.example', role: 'admin', active: true, avatar: '🌵' },
+      { id: 2, name: 'Marco Bianchi', email: 'marco@team.example', role: 'member', active: true, avatar: '🧁' },
+      { id: 3, name: 'Sam Rivera', email: 'sam@team.example', role: 'admin', active: true, avatar: '🦊' },
+      { id: 4, name: 'Lena Fischer', email: 'lena@team.example', role: 'member', active: true, avatar: '🐙' },
+      { id: 5, name: 'Tom Okafor', email: 'tom@team.example', role: 'member', active: true, avatar: '🚀' },
+      { id: 6, name: 'Aiko Tanaka', email: 'aiko@team.example', role: 'member', active: true, avatar: '🦉' },
+      { id: 7, name: 'Diego Santos', email: 'diego@team.example', role: 'member', active: false, avatar: '🎸' },
+      { id: 8, name: 'Noor Haddad', email: 'noor@team.example', role: 'member', active: true, avatar: '🐝' },
+    ],
+    categories: [
+      { id: 1, icon: '🏆', name: 'Maker of the Week', description: 'The project you liked most overall.', main: true, active: true },
+      { id: 2, icon: '🌀', name: 'Most Chaotic', description: 'Wild idea, wilder build.', main: false, active: true },
+      { id: 3, icon: '🧰', name: 'Most Useful', description: 'You want one for yourself.', main: false, active: true },
+      { id: 4, icon: '🎨', name: 'Most Beautiful', description: 'Looks the best.', main: false, active: true },
+    ],
+    currentProjects: [
+      { id: 1, authorId: 1, title: 'Plant-o-meter', tagline: 'My basil now texts me when it is thirsty.', emoji: '🌱', bg: 'linear-gradient(135deg,#d9f5ee,#b7e8d8)', images: 4, tags: ['hardware','code'],
+        links: [{label:'Repo'},{label:'Demo video'}], reactions: { fire: 5, mind: 2, lol: 1, craft: 4, love: 3, pretty: 0 },
+        story: ['An ESP32, a cheap soil sensor and way too much hot glue.', 'It checks the soil every hour and sends a message when the basil is dry. The first version messaged me 400 times in one night.'] },
+      { id: 2, authorId: 2, title: 'Sourdough Bot Log', tagline: 'Tracking my starter like a lab experiment.', emoji: '🍞', bg: 'linear-gradient(135deg,#fff1c7,#ffd98a)', images: 3, tags: ['cooking','code'],
+        links: [{label:'Spreadsheet'}], reactions: { fire: 2, mind: 0, lol: 6, craft: 1, love: 4, pretty: 0 },
+        story: ['Six weeks of feeding times, room temperature and rise height.', 'Result: the starter likes jazz. Probably.'] },
+      { id: 3, authorId: 3, title: 'Tiny Desk Keyboard', tagline: 'A 40% mechanical keyboard with a 3D-printed case.', emoji: '⌨️', bg: 'linear-gradient(135deg,#dfe7ff,#bccbff)', images: 4, tags: ['hardware','3D print'],
+        links: [{label:'Repo'},{label:'Print files'}], reactions: { fire: 7, mind: 3, lol: 0, craft: 6, love: 2, pretty: 3 },
+        story: ['Hand-wired, QMK firmware, and a case that took 9 prints to get right.'] },
+      { id: 4, authorId: 4, title: 'Pixel Cat Loop', tagline: 'A 12-frame pixel animation of my cat ignoring me.', emoji: '🐈', bg: 'linear-gradient(135deg,#f2e0ff,#dcc0ff)', images: 2, tags: ['art'],
+        links: [{label:'Watch'}], reactions: { fire: 3, mind: 0, lol: 4, craft: 2, love: 8, pretty: 7 },
+        story: ['Drawn in Aseprite during three lunch breaks.'] },
+      { id: 5, authorId: 5, title: 'Lego Mars Rover', tagline: 'Six wheels, one motor, zero sense of direction.', emoji: '🚀', bg: 'linear-gradient(135deg,#ffe3d6,#ffc3a8)', images: 3, tags: ['hardware'],
+        links: [], reactions: { fire: 4, mind: 1, lol: 5, craft: 3, love: 1, pretty: 0 },
+        story: ['My kid designed it, I did the motor. It drove into the cat (see Pixel Cat Loop).'] },
+      { id: 6, authorId: 6, title: 'Bike Route Heatmap', tagline: 'Two years of rides on one map.', emoji: '🚲', bg: 'linear-gradient(135deg,#d6f0ff,#a9dcfa)', images: 2, tags: ['code','art'],
+        links: [{label:'Repo'},{label:'Live map'}], reactions: { fire: 6, mind: 4, lol: 0, craft: 3, love: 2, pretty: 5 },
+        story: ['Exported GPX files, a Python script, and a map style I tuned for way too long.'] },
+    ],
+    pastProjects: [
+      { id: 101, title: 'Desk Fan Mod', emoji: '🌬️', bg: 'linear-gradient(135deg,#e8f7d6,#c9eaa7)', edition: 'Friday #4' },
+      { id: 102, title: 'Self-Stirring Mug', emoji: '☕', bg: 'linear-gradient(135deg,#f5e6da,#e8c9ae)', edition: 'Friday #3' },
+    ],
+    myReactions: { 1: ['fire'], 6: ['mind', 'pretty'] },
+    teasers: [
+      { id: 1, authorId: 4, when: '2 h ago', text: 'Trying to knit a scarf that shows the weather of every day this year.', image: true, emoji: '🧶', bg: 'linear-gradient(135deg,#ffe3ec,#ffc2d4)' },
+      { id: 2, authorId: 3, when: 'Mon', text: 'Case print #9 finally fits. Do not ask about #1 to #8.', image: false, projectId: 3 },
+      { id: 3, authorId: 8, when: 'Sun', text: 'Building a tiny radio from a kit. So far: one burned finger.', image: true, emoji: '📻', bg: 'linear-gradient(135deg,#e6e6ff,#c9c9f5)' },
+      { id: 4, authorId: 2, when: 'Last week', text: 'Day 3 of the sourdough spreadsheet. The starter has a name now.', image: false, projectId: 2 },
+    ],
+    archive: [
+      { id: 5, label: 'Friday #5 · 6 Nov', projects: 5, voted: 13, members: 16, reactions: 84, makerTitle: 'Resin Lamp', makerName: 'Lena Fischer' },
+      { id: 4, label: 'Friday #4 · 30 Oct', projects: 4, voted: 11, members: 16, reactions: 61, makerTitle: 'Desk Fan Mod', makerName: 'Sam Rivera' },
+      { id: 3, label: 'Friday #3 · 23 Oct', projects: 6, voted: 14, members: 15, reactions: 97, makerTitle: 'Arcade Cabinet', makerName: 'Tom Okafor' },
+      { id: 0, label: 'Fri 16 Oct', skipped: true },
+      { id: 2, label: 'Friday #2 · 9 Oct', projects: 3, voted: 10, members: 15, reactions: 40, makerTitle: 'Pasta Machine Hack', makerName: 'Marco Bianchi' },
+      { id: 1, label: 'Friday #1 · 2 Oct', projects: 4, voted: 12, members: 15, reactions: 55, makerTitle: 'Resin Coasters', makerName: 'Priya Nair' },
+    ],
+    results: [
+      { categoryId: 1, projectIds: [1], votes: 6 },
+      { categoryId: 2, projectIds: [2, 5], votes: 4 },
+      { categoryId: 3, projectIds: [6], votes: 5 },
+      { categoryId: 4, projectIds: [4], votes: 7 },
+    ],
+    hallTop: [ { id: 4, awards: 6, makers: 2 }, { id: 3, awards: 3, makers: 1 }, { id: 1, awards: 3, makers: 1 } ],
+    badges: [
+      { key: 'first', icon: '🎈', name: 'First Show', how: 'Posted a first project', earned: true },
+      { key: 'streak3', icon: '🔥', name: '3-Week Streak', how: 'Posted 3 Fridays in a row', earned: true },
+      { key: 'winner', icon: '🏆', name: 'Award Winner', how: 'Won any award', earned: true },
+      { key: 'crowd', icon: '👏', name: 'Crowd Favourite', how: 'Most reactions in a Friday', earned: false },
+      { key: 'voter', icon: '🗳️', name: 'Faithful Voter', how: 'Voted 5 Fridays in a row', earned: true },
+      { key: 'streak10', icon: '☄️', name: '10-Week Streak', how: 'Posted 10 Fridays in a row', earned: false },
+    ],
+    upcoming: [
+      { n: 6, date: '13 Nov', current: true, queued: 6, skipped: false },
+      { n: 7, date: '20 Nov', queued: 1, skipped: false },
+      { n: null, date: '27 Nov', queued: 0, skipped: true },
+      { n: 8, date: '4 Dec', queued: 0, skipped: false },
+      { n: 9, date: '11 Dec', queued: 0, skipped: false },
+    ],
+
+    // ---- helpers ----
+    // Open a screen directly: index.html#page or #page/phase (e.g. #friday/closed)
+    init() {
+      const [p, ph] = location.hash.slice(1).split('/');
+      if (p) this.page = p;
+      if (ph) this.phase = ph;
+    },
+    get hiddenCount() { return this.currentProjects.filter(p => p.authorId !== this.me.id).length; },
+    member(id) { return this.members.find(m => m.id === id) || { name: '', avatar: '' }; },
+    project(id) { return this.currentProjects.find(p => p.id === id); },
+    category(id) { return this.categories.find(c => c.id === id); },
+    totalReactions(p) { return Object.values(p.reactions).reduce((a, b) => a + b, 0); },
+    awardsFor(pid) { return this.results.filter(r => r.projectIds.includes(pid)).map(r => this.category(r.categoryId)); },
+    resultsEdition() {
+      if (this.page === 'edition') {
+        const e = this.archive.find(a => a.id === this.editionId) || this.archive[0];
+        return { ...e, winners: this.results };
+      }
+      return { label: 'Friday #6 · 13 Nov', projects: 6, voted: 14, members: 16, reactions: this.currentProjects.reduce((a, p) => a + this.totalReactions(p), 0), winners: this.results };
+    },
+    navActive(p) {
+      const map = { friday: ['friday','project','vote','post'], teasers: ['teasers'], archive: ['archive','edition','hall'], hall: ['hall'], settings: ['settings','profile','admin'] };
+      return (map[p] || [p]).includes(this.page);
+    },
+    go(p) { this.page = p; this.modal = null; window.scrollTo(0, 0); },
+    toast(msg) { this.toastMsg = msg; clearTimeout(this._t); this._t = setTimeout(() => this.toastMsg = '', 2500); },
+    openProject(id) { this.currentId = id; this.slide = 1; this.go('project'); },
+    openProfile(id) { this.profileId = id; this.go('profile'); },
+    openPost(id = null) {
+      this.editingId = id; this.formErrors = {}; this.storyPreview = false;
+      const p = id ? this.project(id) : null;
+      this.form = p
+        ? { title: p.title, tagline: p.tagline, story: p.story.join('\n\n'), repo: 'https://git.example/sam/tiny-kb', demo: '', video: '', tags: [...p.tags],
+            images: Array.from({ length: p.images }, () => ({ state: 'done', size: '212 KB', bg: p.bg })) }
+        : { title: '', tagline: '', story: '', repo: '', demo: '', video: '', tags: [], images: [] };
+      this.go('post');
+    },
+    addImage() {
+      const n = this.form.images.length;
+      if (n === 2) { this.form.images.push({ state: 'error' }); return; }
+      const img = { state: 'shrinking', from: '3.4 MB', size: '', bg: ['#ffe3d6','#dfe7ff','#d9f5ee','#fff1c7'][n % 4] };
+      this.form.images.push(img);
+      setTimeout(() => { const i = this.form.images[n]; if (i) { i.state = 'done'; i.size = `${180 + n * 31} KB`; } }, 900);
+    },
+    toggleTag(t) {
+      if (this.form.tags.includes(t)) this.form.tags = this.form.tags.filter(x => x !== t);
+      else if (this.form.tags.length < 3) this.form.tags.push(t);
+    },
+    saveProject() {
+      this.formErrors = {};
+      if (!this.form.title.trim()) { this.formErrors.title = true; return; }
+      this.toast(this.editingId ? 'Changes saved' : 'Posted! It shows at the Friday reveal.');
+      this.go('friday');
+    },
+    toggleReaction(pid, key) {
+      const p = this.project(pid);
+      const mine = this.myReactions[pid] || [];
+      if (mine.includes(key)) { this.myReactions[pid] = mine.filter(k => k !== key); p.reactions[key]--; }
+      else { this.myReactions[pid] = [...mine, key]; p.reactions[key]++; }
+    },
+    castVote() {
+      this.votes[this.voteCat] = this.votePick;
+      if (Object.keys(this.votes).length === 1) this.turnout++;
+      this.modal = null; this.toast('Vote cast');
+      const next = this.categories.find(c => c.active && !this.votes[c.id]);
+      this.votePick = null;
+      if (next) this.voteCat = next.id;
+    },
+    postTeaser() {
+      this.teasers.unshift({ id: Date.now(), authorId: this.me.id, when: 'Just now', text: this.teaserText, image: this.teaserImage, emoji: '✨', bg: 'linear-gradient(135deg,#fff1c7,#ffe3d6)' });
+      this.teaserText = ''; this.teaserImage = false; this.toast('Teaser posted');
+    },
+    linkTeaser(pid) { const t = this.teasers.find(x => x.id === this.linkTeaserId); if (t) t.projectId = pid; this.modal = null; this.toast('Teaser linked'); },
+    setAvatar(e) { this.me.avatar = e; this.member(this.me.id).avatar = e; },
+    memberCount(f) {
+      if (f === 'all') return this.members.length;
+      if (f === 'inactive') return this.members.filter(m => !m.active).length;
+      return this.members.filter(m => m.role === f).length;
+    },
+    filteredMembers() {
+      const f = this.memberFilter;
+      return this.members.filter(m => f === 'all' || (f === 'inactive' ? !m.active : m.role === f));
+    },
+    genPassword() {
+      const words = ['maple','rocket','pickle','violet','tundra','sprocket','lantern','ember'];
+      const pick = () => words[Math.floor(Math.random() * words.length)];
+      this.generated = `${pick()}-${pick()}-${Math.floor(10 + Math.random() * 89)}`;
+    },
+    openMember(m) {
+      this.memberForm = m ? { ...m } : { id: null, name: '', email: '', role: 'member' };
+      if (!m) this.genPassword();
+      this.modal = 'member';
+    },
+    saveMember() {
+      if (this.memberForm.id) Object.assign(this.member(this.memberForm.id), this.memberForm);
+      else this.members.push({ ...this.memberForm, id: Date.now(), active: true, avatar: '🙂' });
+      this.modal = null; this.toast(this.memberForm.id ? 'Saved' : 'Member added');
+    },
+    openCategory(c) { this.catForm = c ? { ...c } : { id: null, icon: '🏆', name: '', description: '' }; this.modal = 'category'; },
+    saveCategory() {
+      if (this.catForm.id) Object.assign(this.category(this.catForm.id), this.catForm);
+      else this.categories.push({ ...this.catForm, id: Date.now(), main: false, active: true });
+      this.modal = null; this.toast('Award saved');
+    },
+    toggleSkip() {
+      this.skipFor.skipped = !this.skipFor.skipped;
+      let n = 6;
+      this.upcoming.forEach(f => { f.n = f.skipped ? null : n++; });
+      this.modal = null; this.toast('Fridays updated');
+    },
+  };
+}
+</script>
+</body>
+</html>

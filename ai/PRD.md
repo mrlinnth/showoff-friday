@@ -73,3 +73,14 @@ None yet. Login and account management follow the quest-board project (`~/work/y
 - Projects are hidden until the Friday reveal. Teasers are the way to share early.
 - The emoji set, award names, and badge list above are starting values, not final.
 - One project per member per edition is not enforced; members can post several.
+
+## Prototype decisions (2026-11-11, autonomous mode)
+The prototype (`ai/prototype/index.html`, `blueprint.md`) added these details. Feature-planner should confirm them.
+- Look: clean and friendly, light theme only, bottom tabs on phone, top nav on desktop.
+- Skipped Fridays get no number. A Friday can be skipped only before it opens.
+- Reactions can be taken back. They are closed before the reveal and stay open after voting closes.
+- Tags come from a fixed list, up to 3 per project.
+- Password rule: at least 10 characters. Changing your own password ends your other sessions.
+- Only an admin changes a member's email.
+- Award category changes apply from the next Friday that has not opened. The main award cannot be turned off.
+- Hall of Fame ranks members by awards won and lists every Maker of the Week.

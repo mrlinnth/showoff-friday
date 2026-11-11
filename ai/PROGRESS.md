@@ -2,14 +2,32 @@
 Updated: 2026-11-11
 
 ## Current
-- Feature: none started (kickoff done)
+- Feature: none started (prototype done)
 - Task: none
-- Branch: main (one commit: d84cffc, kickoff docs)
+- Branch: main
 - Active plan file: none yet (`ai/plans/` is empty)
 
 ## Done
 - Project kickoff: `ai/PRD.md` and `ai/CONSTRAINTS.md` written and committed.
 - Autonomous mode: yes (see CONSTRAINTS › Workflow).
+- Prototype: `ai/prototype/index.html` + `blueprint.md`. All screens filled.
+  Look: clean and friendly, light only, bottom dock on phone. Open a screen
+  with `index.html#<page>` or `#friday/<waiting|open|closed>`. Assumptions:
+  blueprint › Assumptions and PRD › Prototype decisions.
+
+## Notes for feature-planner (Astro docs check, 2026-11-11)
+- Sessions: `session.driver` uses the `sessionDrivers` helper from
+  `astro/config`; the Node adapter sets a default driver. Not confirmed in
+  docs: the fs driver's directory option and cookie options. Check
+  https://docs.astro.build/en/reference/session-driver-reference/ when planning.
+- Actions: `accept: 'form'`, `<form method="POST" action={actions.x}>`,
+  `Astro.getActionResult()`. Docs show `context.locals` and `context.cookies`
+  in handlers; `context.session` not confirmed.
+- `security.checkOrigin` default in Astro 7: not confirmed; check the config
+  reference.
+- Ending a user's sessions (password reset, deactivation): the fs session
+  store can't list sessions by user, so plan a per-user session version
+  checked by middleware.
 
 ## Decisions
 - Stack: Astro 7.4 (server output) + @astrojs/node 11.1 standalone, SQLite via
@@ -28,7 +46,7 @@ Updated: 2026-11-11
 - Per-ballot vote rows: break the anonymity rule.
 
 ## Next
-1. Optional: `/prototype` to agree on the creative look.
+1. Developer reviews the prototype; adjust screens if needed.
 2. `/feature-planner` for "Accounts & admin" plus project setup (Astro,
    daisyUI, Drizzle, lint/check/build scripts, Dockerfile).
 3. `/task-runner` to build it.
