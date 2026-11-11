@@ -50,14 +50,16 @@ Updated: 2026-11-11
 
 ## Next
 
-1. `/herd do task 1.4 of project-setup` (then 1.5, 1.6, then 2.1 to 2.5).
+1. `/herd do task 1.5 of project-setup` (then 1.6, then 2.1 to 2.5).
+   1.5 adds dependencies: check versions on npm before the worker starts.
 2. `/feature-planner` for "Accounts & admin". Astro session/checkOrigin notes:
    git history of this file (commit 05bf583).
 
 ## Open questions
 
 - Add `@eslint/js` for `js.configs.recommended`? Needs user OK.
-- 10 moderate `npm audit` warnings after Task 1.3: not reviewed.
+- `npm audit` warnings (after Tasks 1.3 and 1.4): not reviewed. Don't run
+  `npm audit fix --force` without user OK.
 - Push `develop`? When to bring `main` up to date?
 - Friday cycle and team timezone (default UTC): PRD › Prototype decisions.
 - Astro 7.4 Fonts API stable? Task 2.1 checks; fallback Google Fonts links.
