@@ -1,0 +1,29 @@
+// Phases of a weekly edition, with the label shown to members.
+export const EDITION_PHASES = {
+  waiting: "Reveal on Friday",
+  open: "Voting open",
+  closed: "Results are in",
+} as const;
+
+export type EditionPhase = keyof typeof EDITION_PHASES;
+
+// Main navigation. `icon` is a short name the UI maps to an icon.
+export const NAV_ITEMS = [
+  { key: "this-friday", label: "This Friday", href: "/", icon: "home" },
+  { key: "teasers", label: "Teasers", href: "/teasers", icon: "sparkles" },
+  { key: "archive", label: "Archive", href: "/archive", icon: "archive" },
+  {
+    key: "hall-of-fame",
+    label: "Hall of Fame",
+    href: "/hall-of-fame",
+    icon: "trophy",
+  },
+] as const;
+
+// Fixed app routes. Member profiles use a function because they need an id.
+export const ROUTES = {
+  postProject: "/projects/new",
+  settings: "/settings",
+  admin: "/admin",
+  memberProfile: (id: number): string => `/members/${String(id)}`,
+} as const;
