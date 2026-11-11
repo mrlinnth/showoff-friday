@@ -35,7 +35,7 @@ Build Task 1.5 of `ai/plans/project-setup/01-scaffold.md`.
   type-aware lint rules apply to it. Fix lint errors in new files; do not
   turn rules off.
 
-## Phase 1: Database plumbing
+## Phase 1: Database plumbing [DONE]
 
 Worker: sonnet
 
@@ -77,3 +77,14 @@ Tests:
   files. If it creates a `drizzle/` folder with only empty meta, report it.
 
 ## Result
+
+- Phase 1: better-sqlite3 13.1.1, drizzle-orm 0.45.4, drizzle-kit 0.31.11,
+  @types/better-sqlite3 9.6.0. better-sqlite3 ships prebuilt binaries
+  (`prebuilds/`, glibc and musl), so it loads on Node 26 without its install
+  script. No `vite.ssr.external` needed. Dev: `/` returns 200,
+  `data/app.db` is created in WAL mode. `db:generate` reports no changes but
+  writes `drizzle/meta/_journal.json` with no entries; it is committed, so
+  Task 1.6 can `COPY drizzle/` without an empty-folder workaround. Planner
+  changed npm's `^` ranges for drizzle to `~0.45` / `~0.31`.
+- `prettier --check .` fails on `.claude/settings.local.json` (git-ignored,
+  not project code). Not fixed.

@@ -1,5 +1,9 @@
 ---
 import "../styles/global.css";
+import { db } from "../lib/db";
+
+// Temporary: touches the database so dev and build exercise the module. Task 2.4 removes it.
+db.run("select 1");
 ---
 
 <html lang="en">
