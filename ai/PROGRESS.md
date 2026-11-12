@@ -22,14 +22,13 @@ Updated: 2026-11-12
 ## Decisions
 
 - Stack, anonymity rule, image rules: CONSTRAINTS. Admin creates accounts.
-- Look: light only, dock on phone, top nav on desktop; theme `showoff`.
-- Deadline: live by Friday 2026-11-20. PRD priority 1 features first.
+- Light theme `showoff`, dock on phone. Live by Fri 2026-11-20; priority 1 first.
 - UI: atomic components on daisyUI; `docs/components.md` + dev `/styleguide`.
 - `DATA_DIR` env (`./data` dev, `/data` Docker); migrations run on app start.
 - Git: merge into local `develop`. Ranges use `~`. Prettier defaults.
   `@types/better-sqlite3@~9.6` (no 13.x types exist).
-- `~/refs` has no daisyUI docs; workers check `node_modules/daisyui`.
-- `git-workflow-start` types: feature, fix, refactor, chore, docs.
+- No daisyUI docs in `~/refs`: check `node_modules/daisyui`. Branch types:
+  feature, fix, refactor, chore, docs.
 - `qa-report js` skips `astro check`: name `npm run check` as a targeted test
   in herd worker tasks. `hc` worker names must not look like ids (`t24`).
 - Accounts: per-user `session_version` ends sessions; `checkOrigin` default
@@ -47,8 +46,8 @@ Updated: 2026-11-12
 - Running `git-local-merge --help`: it has no help and does a real merge.
 - `@astrojs/tailwind`: deprecated for Tailwind 4; use `@tailwindcss/vite`.
 - drizzle-orm / drizzle-kit 1.0 release candidates: not stable.
-- Google Fonts `<link>` tags: Astro 7.4 Fonts API is stable.
-- Astro font var `--font-display`: loops in Tailwind `@theme`.
+- Google Fonts `<link>` tags (Fonts API is stable); font var
+  `--font-display` (loops in Tailwind `@theme`).
 - Sessions table to end sessions: fsLite store can't list per user.
 
 ## Next
@@ -60,7 +59,5 @@ Updated: 2026-11-12
 
 ## Open questions (need user OK)
 
-- Add `@eslint/js`? `npm audit` (10-14 moderate) not reviewed.
-- Push `develop`? When to bring `main` up to date?
-- Team timezone (default UTC): PRD › Prototype decisions.
-- Blockers: none. Herd workers stop on permission prompts; user answers.
+- Add `@eslint/js`? `npm audit` (10-14 moderate) not reviewed. Push
+  `develop` / update `main`? Team timezone (default UTC). Blockers: none.
