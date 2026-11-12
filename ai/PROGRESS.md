@@ -4,19 +4,18 @@ Updated: 2026-11-12
 
 ## Current
 
-- Feature: project-setup is done (Tasks 1.1-1.6, 2.1-2.5).
-- Next feature, not started: "Accounts & admin" in `ai/plans/accounts-admin/`
-  (a497e27). Assumptions and Ruled out: its `requirements.md`.
-- Branch: `develop`, not pushed; `main` is behind (Task 1.1 only).
+- Feature: accounts-admin (`ai/plans/accounts-admin/`). Task 1.1 done
+  (4b7208f, merged into local `develop`). Next: Task 1.2 in `01-auth.md`.
+- Branch: `develop`, not pushed; `main` is behind (Task 1.1 of project-setup only).
 
 ## Done
 
 - Kickoff: `ai/PRD.md`, `ai/CONSTRAINTS.md` (Autonomous: yes); `ai/prototype/`.
-- project-setup: all tasks. Notes: `ai/herd/` records, git log. 2.5 (c10a08d):
-  `docs/components.md` + dev-only `/styleguide` (404 in prod).
-- Browser check of `/styleguide` at 375px and 1280px passed (no side scroll,
-  dock only on phone, nav links at 1280, modal is a bottom sheet on phone).
-- Dev server reachable at test.hiyan.xyz via Caddy (`server.allowedHosts`, 896a3d5).
+- project-setup: all tasks. Notes: `ai/herd/` records, git log.
+- accounts-admin 1.1: users table (migration `drizzle/0000_*`),
+  `src/lib/passwords.ts`, `src/lib/users.ts`, `scripts/create-admin.ts`,
+  Dockerfile, README "First admin". Record:
+  `ai/herd/2026-11-12-accounts-task-1-1-users.md`.
 
 ## Open
 
@@ -24,8 +23,9 @@ Updated: 2026-11-12
 - 2 minor ProjectRow issues (`ai/herd/2026-11-12-task-2-3-molecules.md`).
 - FormField ids come from `name`: the same name twice on a page clashes.
 - Emoji not checked in a browser (test browser has no emoji font).
-- Form POST through the Caddy proxy may hit `checkOrigin` 403 (not tested;
-  will show up with login in accounts-admin).
+- Form POST through the Caddy proxy may hit `checkOrigin` 403 (test in 1.2).
+- create-admin not run inside Docker yet (image not built). `sqlite3` CLI is
+  not installed: check the DB with better-sqlite3.
 
 ## Decisions
 
@@ -42,6 +42,9 @@ Updated: 2026-11-12
   in herd worker tasks. `hc` worker names must not look like ids (`t24`).
 - Accounts: per-user `session_version` ends sessions; `checkOrigin` default
   true (verified in Astro 7.4.11); create-admin runs as plain Node 26 `.ts`.
+- Files the CLI imports (`config.ts`, `constants.ts`, `passwords.ts`,
+  `db/schema.ts`) use `.ts` import paths; keep them free of extension-less
+  imports. `toNavUser` returns `SessionUser` (NavUser + email, role).
 - Browser width checks: Chrome tool can't resize; use a same-origin iframe.
 
 ## Ruled out
@@ -57,11 +60,12 @@ Updated: 2026-11-12
   `--font-display` (loops in Tailwind `@theme`).
 - Sessions table to end sessions: fsLite store can't list per user.
 - `vite.config.js` for allowed hosts: Astro's own `server.allowedHosts` does it.
+- CLI importing `src/lib/db/index.ts`; tsx/ts-node (Node 26 strips types).
 
 ## Next
 
-1. Build accounts-admin: 01-auth Tasks 1.1-1.2, then 02-settings-and-admin
-   Tasks 2.1-2.4 (`/herd do task 1.1 of accounts-admin`).
+1. `/herd do next`: Task 1.2 of accounts-admin (sessions, middleware, login,
+   logout), then 02-settings-and-admin Tasks 2.1-2.4.
 
 ## Open questions (need user OK)
 

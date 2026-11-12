@@ -6,7 +6,7 @@ Depends on: project-setup (all tasks). Task 2.5 of project-setup
 
 ---
 
-## Task 1.1: Users table, password helpers, and create-admin CLI
+## Task 1.1: Users table, password helpers, and create-admin CLI [DONE]
 
 ### Subtasks
 - [ ] Install `@node-rs/argon2@~2.2` (approved in CONSTRAINTS).
