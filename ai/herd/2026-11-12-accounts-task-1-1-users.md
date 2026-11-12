@@ -38,7 +38,7 @@ Build Task 1.1 of `ai/plans/accounts-admin/01-auth.md`.
 - The CLI reads `DATA_DIR` from the environment the same way `config.ts`
   does (default `./data`).
 
-## Phase 1: Users table, passwords, create-admin CLI
+## Phase 1: Users table, passwords, create-admin CLI [DONE]
 
 Worker: sonnet
 
@@ -68,3 +68,10 @@ Tests:
   the prompt allows it, else report how you tested.
 
 ## Result
+
+- Phase 1: users table + migration 0000, passwords.ts, users.ts,
+  create-admin CLI, Dockerfile, README. Lint, check, build pass; CLI tested in
+  a scratch DATA_DIR (short password rejected, admin created, duplicate email
+  refused). Notes: schema.ts and passwords.ts use `.ts` imports for the CLI;
+  `sqlite3` CLI is not installed (checked with better-sqlite3); Docker image
+  not built.

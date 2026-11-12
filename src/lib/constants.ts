@@ -20,6 +20,38 @@ export const NAV_ITEMS = [
   },
 ] as const;
 
+// User roles, with the label and the guide text shown to admins.
+export const ROLES = {
+  member: {
+    label: "Member",
+    guide: "Members post, react and vote.",
+  },
+  admin: {
+    label: "Admin",
+    guide: "Admins also manage members, award categories and Fridays.",
+  },
+} as const;
+
+export type Role = keyof typeof ROLES;
+
+// Emoji a user can pick as an avatar. The first one is the default.
+export const AVATAR_EMOJI = [
+  "🦊",
+  "🐙",
+  "🦉",
+  "🐢",
+  "🦄",
+  "🐝",
+  "🌵",
+  "🍄",
+  "🚀",
+  "🎸",
+  "🧁",
+  "🤖",
+] as const;
+
+export type AvatarEmoji = (typeof AVATAR_EMOJI)[number];
+
 // Fixed app routes. Member profiles use a function because they need an id.
 export const ROUTES = {
   postProject: "/projects/new",

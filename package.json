@@ -14,10 +14,12 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "create-admin": "node scripts/create-admin.ts"
   },
   "dependencies": {
     "@astrojs/node": "~11.1",
+    "@node-rs/argon2": "~2.2",
     "@tailwindcss/vite": "~4.3",
     "astro": "~7.4",
     "better-sqlite3": "~13.1",
