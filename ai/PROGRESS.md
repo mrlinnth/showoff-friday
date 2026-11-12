@@ -34,7 +34,8 @@ Updated: 2026-11-12
 - Deadline: live by Friday 2026-11-20. PRD priority 1 features first.
 - UI: atomic components on daisyUI; `docs/components.md` + dev `/styleguide`.
 - `DATA_DIR` env (`./data` dev, `/data` Docker); migrations run on app start.
-- Git: merge into local `develop`. Ranges use `~`. Prettier defaults.
+- Git: merge into local `develop`. Ranges use `~`. Prettier defaults;
+  `.claude/` is in `.prettierignore`.
   `@types/better-sqlite3@~9.6` (no 13.x types exist).
 
 ## Ruled out
@@ -58,8 +59,7 @@ Updated: 2026-11-12
 
 ## Open questions (need user OK)
 
-- Add `@eslint/js`? Add `.claude` to `.prettierignore`? (`npm run lint`
-  fails on Prettier for `.claude/settings.local.json` until then.)
+- Add `@eslint/js`?
 - `npm audit` (10-14 moderate) not reviewed; no `audit fix --force`.
 - Push `develop`? When to bring `main` up to date?
 - Team timezone (default UTC): PRD › Prototype decisions.

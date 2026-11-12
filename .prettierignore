@@ -3,4 +3,5 @@ dist/
 ai/
 drizzle/
 data/
+.claude/
 package-lock.json
