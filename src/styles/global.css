@@ -2,3 +2,59 @@
 @plugin "daisyui" {
   themes: false;
 }
+@plugin "daisyui/theme" {
+  name: "showoff";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f7f5f1;
+  --color-base-300: #ebe7df;
+  --color-base-content: #1f2330;
+  --color-primary: #5847e8;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ffc24b;
+  --color-secondary-content: #3a2a00;
+  --color-accent: #2fb59f;
+  --color-accent-content: #04302a;
+  --color-neutral: #2a2f3d;
+  --color-neutral-content: #f7f5f1;
+  --color-info: #3b8ff0;
+  --color-info-content: #ffffff;
+  --color-success: #23a26b;
+  --color-success-content: #ffffff;
+  --color-warning: #f29b1d;
+  --color-warning-content: #3a2400;
+  --color-error: #e5484d;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Astro's font CSS variables are --astro-font-body and --astro-font-display.
+   They differ from the Tailwind names below, so the mapping is not circular. */
+@theme {
+  --font-sans: var(--astro-font-body), system-ui, sans-serif;
+  --font-display: var(--astro-font-display), var(--astro-font-body), sans-serif;
+}
+
+.fieldset p.label {
+  white-space: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,25 @@
+---
+import { Font } from "astro:assets";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en" data-theme="showoff">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} · Showoff Friday</title>
+    {description && <meta name="description" content={description} />}
+    <Font cssVariable="--astro-font-display" />
+    <Font cssVariable="--astro-font-body" />
+  </head>
+  <body class="min-h-dvh bg-base-200 text-base-content font-sans">
+    <slot />
+  </body>
+</html>

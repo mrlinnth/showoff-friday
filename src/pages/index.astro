@@ -1,19 +1,12 @@
 ---
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import { db } from "../lib/db";
 
 // Temporary: touches the database so dev and build exercise the module. Task 2.4 removes it.
 db.run("select 1");
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Showoff Friday</title>
-  </head>
-  <body>
-    <h1>Showoff Friday</h1>
-    <button class="btn btn-primary">Placeholder</button>
-  </body>
-</html>
+<BaseLayout title="Home">
+  <h1 class="font-display text-3xl font-extrabold">Showoff Friday</h1>
+  <button class="btn btn-primary">Placeholder</button>
+</BaseLayout>
