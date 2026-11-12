@@ -41,7 +41,7 @@ Build Task 2.3 of `ai/plans/project-setup/02-ui-library.md`.
 - FormField counter script handles every counter field on the page (select
   by a data attribute), since the component can appear many times.
 
-## Phase 1: Molecules
+## Phase 1: Molecules [DONE]
 
 Worker: sonnet
 
@@ -78,3 +78,10 @@ Done criteria:
 Tests: `npm run lint && npm run check` must pass. No unit tests.
 
 ## Result
+
+- Phase 1: 5 molecules added in `src/components/molecules/`. Lint and check
+  pass. FormField counter script finds fields by `data-counter`; textarea
+  value uses `set:text`. ReactionButton label is `sr-only` below `sm`, like
+  the prototype. Open (minor): ProjectRow empty cover is `bg-base-200`, same
+  as the row hover; author name is read twice by screen readers (Avatar name
+  plus text).

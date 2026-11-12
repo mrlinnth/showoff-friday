@@ -1,0 +1,15 @@
+---
+interface Props {
+  value: string | number;
+  label: string;
+  hint?: string;
+}
+
+const { value, label, hint } = Astro.props;
+---
+
+<div class="stat">
+  <div class="stat-title">{label}</div>
+  <div class="stat-value">{value}</div>
+  {hint && <div class="stat-desc">{hint}</div>}
+</div>

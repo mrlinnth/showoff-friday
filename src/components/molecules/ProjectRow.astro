@@ -1,0 +1,36 @@
+---
+import Avatar from "../atoms/Avatar.astro";
+import type { PersonSummary } from "../types";
+
+interface Props {
+  href: string;
+  title: string;
+  coverUrl?: string;
+  author: PersonSummary;
+}
+
+const { href, title, coverUrl, author } = Astro.props;
+---
+
+<li class="list-row items-center hover:bg-base-200 relative">
+  {coverUrl ? (
+    <img src={coverUrl} alt="" class="w-12 h-12 rounded-field object-cover" />
+  ) : (
+    <div class="w-12 h-12 rounded-field bg-base-200" aria-hidden="true" />
+  )}
+  <div class="min-w-0">
+    <a
+      {href}
+      class="font-semibold block truncate after:absolute after:inset-0 after:content-['']"
+    >
+      {title}
+    </a>
+    <div class="flex items-center gap-1 text-xs text-base-content/60">
+      <Avatar avatar={author.avatar} name={author.name} size="sm" />
+      <span>{author.name}</span>
+    </div>
+  </div>
+  <div class="text-sm text-base-content/70 relative">
+    <slot name="extra" />
+  </div>
+</li>

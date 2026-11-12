@@ -1,0 +1,115 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  type?: "text" | "email" | "password" | "url" | "textarea";
+  value?: string;
+  placeholder?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  maxlength?: number;
+  showCounter?: boolean;
+  autocomplete?: string;
+  readonly?: boolean;
+}
+
+const {
+  label,
+  name,
+  type = "text",
+  value = "",
+  placeholder,
+  hint,
+  error,
+  required,
+  maxlength,
+  showCounter,
+  autocomplete,
+  readonly,
+} = Astro.props;
+
+const id = `field-${name}`;
+const hintId = `${id}-hint`;
+const errorId = `${id}-error`;
+const counterId = `${id}-counter`;
+const counterOn = Boolean(showCounter && maxlength);
+
+const describedBy =
+  [hint && hintId, error && errorId, counterOn && counterId]
+    .filter(Boolean)
+    .join(" ") || undefined;
+
+const common = {
+  id,
+  name,
+  placeholder,
+  required,
+  maxlength,
+  readonly,
+  "aria-invalid": error ? (true as const) : undefined,
+  "aria-describedby": describedBy,
+};
+---
+
+<fieldset class="fieldset">
+  <legend class="fieldset-legend">
+    <label for={id}>{label}</label>
+  </legend>
+  {type === "textarea" ? (
+    <textarea
+      {...common}
+      class:list={["textarea w-full h-40", error && "textarea-error"]}
+      autocomplete={autocomplete}
+      data-counter={counterOn ? counterId : undefined}
+      data-max={counterOn ? maxlength : undefined}
+      set:text={value}
+    />
+  ) : (
+    <input
+      {...common}
+      type={type}
+      value={value}
+      class:list={["input w-full", error && "input-error"]}
+      autocomplete={autocomplete}
+      data-counter={counterOn ? counterId : undefined}
+      data-max={counterOn ? maxlength : undefined}
+    />
+  )}
+  {hint && (
+    <p id={hintId} class="label whitespace-normal">
+      {hint}
+    </p>
+  )}
+  {error && (
+    <p id={errorId} class="label whitespace-normal text-error">
+      {error}
+    </p>
+  )}
+  {counterOn && (
+    <p id={counterId} class="label">
+      {value.length} / {maxlength}
+    </p>
+  )}
+</fieldset>
+
+<script>
+  const WARN_WITHIN = 10;
+
+  document
+    .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-counter]")
+    .forEach((control) => {
+      const counter = document.getElementById(control.dataset.counter ?? "");
+      const max = Number(control.dataset.max);
+      if (!counter || !max) return;
+
+      const update = (): void => {
+        const length = control.value.length;
+        counter.textContent = `${length} / ${max}`;
+        counter.classList.toggle("text-warning", max - length <= WARN_WITHIN);
+      };
+
+      control.addEventListener("input", update);
+      update();
+    });
+</script>

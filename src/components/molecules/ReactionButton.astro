@@ -1,0 +1,44 @@
+---
+interface Props {
+  emoji: string;
+  label: string;
+  count: number;
+  pressed?: boolean;
+  disabled?: boolean;
+  disabledReason?: string;
+  name?: string;
+  value?: string;
+}
+
+const {
+  emoji,
+  label,
+  count,
+  pressed = false,
+  disabled = false,
+  disabledReason,
+  name,
+  value,
+} = Astro.props;
+---
+
+<button
+  type="submit"
+  name={name}
+  value={value}
+  disabled={disabled}
+  aria-pressed={pressed ? "true" : "false"}
+  title={disabled ? disabledReason : undefined}
+  class:list={[
+    "btn btn-sm gap-1",
+    pressed ? "btn-primary" : "btn-outline border-base-300",
+  ]}
+>
+  <span aria-hidden="true">{emoji}</span>
+  <span class="sr-only sm:not-sr-only">{label}</span>
+  <span class="font-bold" aria-hidden="true">
+    {count}
+  </span>
+  <span class="sr-only">{count}</span>
+  {disabled && disabledReason && <span class="sr-only">{disabledReason}</span>}
+</button>
