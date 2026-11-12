@@ -1,0 +1,16 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<a
+  href="/"
+  class="font-display flex items-center gap-2 text-xl font-extrabold"
+  aria-label={compact ? "Showoff Friday" : undefined}
+>
+  <span aria-hidden="true">🎉</span>
+  {!compact && <span>Showoff Friday</span>}
+</a>

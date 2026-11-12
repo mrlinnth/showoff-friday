@@ -1,0 +1,37 @@
+---
+import type { AvatarSize, AvatarValue } from "../types";
+
+interface Props {
+  avatar: AvatarValue;
+  name: string;
+  size?: AvatarSize;
+}
+
+const { avatar, name, size = "md" } = Astro.props;
+
+const SIZE_CLASSES: Record<AvatarSize, { box: string; text: string }> = {
+  sm: { box: "w-8", text: "text-xl" },
+  md: { box: "w-12", text: "text-3xl" },
+  lg: { box: "w-20", text: "text-5xl" },
+};
+
+const { box, text } = SIZE_CLASSES[size];
+---
+
+{avatar.kind === "image" ? (
+  <div class="avatar">
+    <div class={`${box} rounded-full`}>
+      <img src={avatar.url} alt={name} />
+    </div>
+  </div>
+) : (
+  <div class="avatar avatar-placeholder">
+    <div
+      class={`${box} bg-base-200 rounded-full ${text}`}
+      role="img"
+      aria-label={name}
+    >
+      {avatar.emoji}
+    </div>
+  </div>
+)}

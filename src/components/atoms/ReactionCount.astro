@@ -1,0 +1,17 @@
+---
+import type { ReactionTally } from "../types";
+
+interface Props {
+  reaction: ReactionTally;
+}
+
+const { reaction } = Astro.props;
+---
+
+<span class="badge badge-sm badge-ghost">
+  <span aria-hidden="true">{reaction.emoji}</span>
+  <span aria-hidden="true">{reaction.count}</span>
+  <span class="sr-only">
+    {reaction.count} {reaction.label}
+  </span>
+</span>

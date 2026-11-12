@@ -1,0 +1,19 @@
+---
+import { EDITION_PHASES, type EditionPhase } from "../../lib/constants";
+
+interface Props {
+  phase: EditionPhase;
+}
+
+const { phase } = Astro.props;
+
+const PHASE_CLASSES: Record<EditionPhase, string> = {
+  waiting: "badge-secondary",
+  open: "badge-success",
+  closed: "badge-neutral",
+};
+---
+
+<span class={`badge badge-lg ${PHASE_CLASSES[phase]}`}>
+  {EDITION_PHASES[phase]}
+</span>
