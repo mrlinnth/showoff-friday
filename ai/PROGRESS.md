@@ -5,9 +5,8 @@ Updated: 2026-11-12
 ## Current
 
 - Feature: project-setup (built with `/herd`, one task at a time)
-- Task: 2.1 done; next is Task 2.2 (Atoms). Plan:
-  `ai/plans/project-setup/02-ui-library.md` (no `[DONE]` markers; herd
-  records for 1.x in `ai/herd/`)
+- Task: 2.1 done; next is 2.2 (Atoms) in
+  `ai/plans/project-setup/02-ui-library.md` (no `[DONE]` markers)
 - Branch: `develop` (not pushed). `main` is behind (Task 1.1 only).
 
 ## Done
@@ -16,12 +15,10 @@ Updated: 2026-11-12
   `ai/prototype/`.
 - Tasks 1.1 to 1.6: scaffold, Tailwind + daisyUI, ESLint + Prettier, config,
   SQLite + Drizzle, Docker. Notes: `ai/herd/` records › Result; git log.
-- Task 2.1 (c2dbe64): `showoff` theme in `global.css`, `BaseLayout.astro`,
-  fonts via Astro `fonts` config (stable in 7.4). Font vars are
-  `--astro-font-body` / `--astro-font-display`, mapped to Tailwind
-  `font-sans` / `font-display`. Build has 2 daisyUI "Invalid empty selector"
-  warnings (not looked into). Fonts not checked in a browser.
-- `.claude/` added to `.prettierignore` (3ca3d30), so lint should pass.
+- Task 2.1 (c2dbe64): theme, fonts (Astro `fonts` config), `BaseLayout`.
+  Details: agent-memory record. Open: 2 daisyUI "Invalid empty selector"
+  build warnings; fonts not checked in a browser. `.claude/` now in
+  `.prettierignore`.
 
 ## Decisions
 
