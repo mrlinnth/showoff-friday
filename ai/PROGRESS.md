@@ -4,29 +4,20 @@ Updated: 2026-11-12
 
 ## Current
 
-- Feature: project-setup (built with `/herd`, one task at a time)
-- Task: 2.4 done; next is 2.5 (Component reference: docs and dev-only
-  catalog) in `ai/plans/project-setup/02-ui-library.md` (no `[DONE]` markers)
-- Branch: `develop` (Tasks 2.3 and 2.4 merged locally, 68e3e80). `develop`
-  not pushed; `main` is behind (Task 1.1 only).
+- Feature: project-setup (built with `/herd`, one task at a time). Next task:
+  2.5 (component docs + dev `/styleguide`) in
+  `ai/plans/project-setup/02-ui-library.md` (no `[DONE]` markers used).
+- Planned, not started: "Accounts & admin" in `ai/plans/accounts-admin/`
+  (a497e27). Assumptions and Ruled out: its `requirements.md`.
+- Branch: `develop`, not pushed; `main` is behind (Task 1.1 only).
 
 ## Done
 
-- Kickoff: `ai/PRD.md`, `ai/CONSTRAINTS.md` (Autonomous: yes). Prototype:
-  `ai/prototype/`.
-- Tasks 1.1 to 1.6: scaffold, Tailwind + daisyUI, ESLint + Prettier, config,
-  SQLite + Drizzle, Docker. Notes: `ai/herd/` records › Result; git log.
-- Task 2.1 (c2dbe64): theme, fonts, `BaseLayout`. Open: daisyUI "Invalid
-  empty selector" build warning (did not appear in the last build); fonts not
-  checked in a browser.
-- Task 2.2 (a87f6fb): `src/components/types.ts` + 5 atoms.
-- Task 2.3 (d6bc7ea): 5 molecules. Record:
-  `ai/herd/2026-11-12-task-2-3-molecules.md` (2 minor open ProjectRow issues).
-- Task 2.4 (68e3e80): 6 organisms, `AppLayout`, `AuthLayout`, `NavUser` type,
-  `index.astro` on `AppLayout` with a sample user. Record:
-  `ai/herd/2026-11-12-task-2-4-organisms.md`. Lint and build pass; `astro
-  check` passed only in the worker's run. Open: no browser check at 375px
-  and 1280px yet.
+- Kickoff: `ai/PRD.md`, `ai/CONSTRAINTS.md` (Autonomous: yes); `ai/prototype/`.
+- project-setup Tasks 1.1-1.6 and 2.1-2.4. Notes: `ai/herd/` records, git log.
+  Open: daisyUI "Invalid empty selector" warning (2.1, not seen lately);
+  2 minor ProjectRow issues (`ai/herd/2026-11-12-task-2-3-molecules.md`);
+  no browser check yet at 375px and 1280px; fonts not checked in a browser.
 
 ## Decisions
 
@@ -39,9 +30,10 @@ Updated: 2026-11-12
   `@types/better-sqlite3@~9.6` (no 13.x types exist).
 - `~/refs` has no daisyUI docs; workers check `node_modules/daisyui`.
 - `git-workflow-start` types: feature, fix, refactor, chore, docs.
-- `qa-report js` runs only eslint + build, not `astro check`: name
-  `npm run check` as a targeted test in herd worker tasks.
-- `hc` worker names must not look like ids (`t24` is rejected).
+- `qa-report js` skips `astro check`: name `npm run check` as a targeted test
+  in herd worker tasks. `hc` worker names must not look like ids (`t24`).
+- Accounts: per-user `session_version` ends sessions; `checkOrigin` default
+  true (verified in Astro 7.4.11); create-admin runs as plain Node 26 `.ts`.
 
 ## Ruled out
 
@@ -57,22 +49,18 @@ Updated: 2026-11-12
 - drizzle-orm / drizzle-kit 1.0 release candidates: not stable.
 - Google Fonts `<link>` tags: Astro 7.4 Fonts API is stable.
 - Astro font var `--font-display`: loops in Tailwind `@theme`.
+- Sessions table to end sessions: fsLite store can't list per user.
 
 ## Next
 
 1. `/herd do task 2.5 of project-setup`.
 2. Browser check of `/` at 375px and 1280px (dock, navbar, no side scroll).
-3. Build "Accounts & admin": plans in `ai/plans/accounts-admin/`
-   (01-auth: Tasks 1.1-1.2; 02-settings-and-admin: Tasks 2.1-2.4, needs
-   project-setup 2.5 first). Planned 2026-11-12, autonomous; assumptions in
-   its `requirements.md`.
+3. Build accounts-admin: 01-auth Tasks 1.1-1.2, then 02-settings-and-admin
+   Tasks 2.1-2.4 (Phase 2 needs project-setup 2.5).
 
 ## Open questions (need user OK)
 
-- Add `@eslint/js`?
-- `npm audit` (10-14 moderate) not reviewed; no `audit fix --force`.
+- Add `@eslint/js`? `npm audit` (10-14 moderate) not reviewed.
 - Push `develop`? When to bring `main` up to date?
 - Team timezone (default UTC): PRD › Prototype decisions.
-- `qa-report` output once asked test-runner to create a claude.ai doc; the
-  user may want to check where that text comes from.
 - Blockers: none. Herd workers stop on permission prompts; user answers.
