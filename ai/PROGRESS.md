@@ -36,16 +36,13 @@ Updated: 2026-11-12
 
 ## Ruled out
 
-- Sveltia CMS: Git-host login only, not admin-made accounts.
-- Static-only Astro: votes and reactions need a server and database.
+- Sveltia CMS (Git-host login only); static-only Astro (votes need a server).
 - TypeScript 7: not supported by @astrojs/check or typescript-eslint yet.
 - Postgres/MySQL: too much for 20 users; SQLite on a volume is enough.
-- Per-ballot vote rows: break the anonymity rule.
-- Alpine.js in the app: CONSTRAINTS allows only small `<script>` blocks.
+- Per-ballot vote rows (break anonymity); Alpine.js (only `<script>` blocks).
 - Wrapper components for plain daisyUI classes (e.g. `Button`): no gain.
 - Running `git-local-merge --help`: it has no help and does a real merge.
-- `@astrojs/tailwind`: deprecated for Tailwind 4; use `@tailwindcss/vite`.
-- drizzle-orm / drizzle-kit 1.0 release candidates: not stable.
+- `@astrojs/tailwind` (deprecated); drizzle 1.0 release candidates (not stable).
 - Google Fonts `<link>` tags (Fonts API is stable); font var
   `--font-display` (loops in Tailwind `@theme`).
 - Sessions table to end sessions: fsLite store can't list per user.
