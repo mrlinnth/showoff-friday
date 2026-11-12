@@ -4,20 +4,23 @@ Updated: 2026-11-12
 
 ## Current
 
-- Feature: project-setup (built with `/herd`, one task at a time). Next task:
-  2.5 (component docs + dev `/styleguide`) in
-  `ai/plans/project-setup/02-ui-library.md` (no `[DONE]` markers used).
-- Planned, not started: "Accounts & admin" in `ai/plans/accounts-admin/`
+- Feature: project-setup is done (all tasks through 2.5).
+- Next feature, not started: "Accounts & admin" in `ai/plans/accounts-admin/`
   (a497e27). Assumptions and Ruled out: its `requirements.md`.
 - Branch: `develop`, not pushed; `main` is behind (Task 1.1 only).
 
 ## Done
 
 - Kickoff: `ai/PRD.md`, `ai/CONSTRAINTS.md` (Autonomous: yes); `ai/prototype/`.
-- project-setup Tasks 1.1-1.6 and 2.1-2.4. Notes: `ai/herd/` records, git log.
+- project-setup Tasks 1.1-1.6 and 2.1-2.5. Notes: `ai/herd/` records, git log.
+  Browser check of `/styleguide` at 375px and 1280px passed (no side scroll,
+  dock only on phone, nav links at 1280, modal is a bottom sheet on phone).
+  Dev server is reached at test.hiyan.xyz through Caddy (`server.allowedHosts`).
   Open: daisyUI "Invalid empty selector" warning (2.1, not seen lately);
   2 minor ProjectRow issues (`ai/herd/2026-11-12-task-2-3-molecules.md`);
-  no browser check yet at 375px and 1280px; fonts not checked in a browser.
+  FormField ids come from `name` (same name twice on a page clashes);
+  emoji not checked (test browser has no emoji font); form POST through the
+  proxy may hit `checkOrigin` 403 (not tested).
 
 ## Decisions
 
@@ -49,10 +52,8 @@ Updated: 2026-11-12
 
 ## Next
 
-1. `/herd do task 2.5 of project-setup`.
-2. Browser check of `/` at 375px and 1280px (dock, navbar, no side scroll).
-3. Build accounts-admin: 01-auth Tasks 1.1-1.2, then 02-settings-and-admin
-   Tasks 2.1-2.4 (Phase 2 needs project-setup 2.5).
+1. Build accounts-admin: 01-auth Tasks 1.1-1.2, then 02-settings-and-admin
+   Tasks 2.1-2.4.
 
 ## Open questions (need user OK)
 
