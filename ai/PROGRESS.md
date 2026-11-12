@@ -5,27 +5,23 @@ Updated: 2026-11-12
 ## Current
 
 - Feature: project-setup (built with `/herd`, one task at a time)
-- Task: 2.1 done; next is Task 2.2. Plan: `ai/plans/project-setup/`
-  (no `[DONE]` markers; herd records in `ai/herd/2026-11-11-task-1-*.md`)
+- Task: 2.1 done; next is Task 2.2 (Atoms). Plan:
+  `ai/plans/project-setup/02-ui-library.md` (no `[DONE]` markers; herd
+  records for 1.x in `ai/herd/`)
 - Branch: `develop` (not pushed). `main` is behind (Task 1.1 only).
 
 ## Done
 
 - Kickoff: `ai/PRD.md`, `ai/CONSTRAINTS.md` (Autonomous: yes). Prototype:
   `ai/prototype/`.
-- Tasks 1.1 to 1.5: scaffold, Tailwind + daisyUI, ESLint + Prettier, config,
-  SQLite + Drizzle. Notes: `ai/herd/` records › Result; git log.
-- Task 1.6: `Dockerfile` (node:26-slim, multi-stage), `.dockerignore`,
-  `README.md`. better-sqlite3 has no prebuilt binary for Node 26, so the
-  build stage installs python3, make, g++. Verified in Docker: GET / = 200,
-  `/data/app.db` created. Image 650MB.
-- Task 2.1 (c2dbe64): `showoff` theme in `global.css` (matches prototype),
-  `BaseLayout.astro`. Astro 7.4 Fonts API is stable: `fonts` config with
-  `fontProviders.google()`. Font vars are `--astro-font-body` /
-  `--astro-font-display` (the plan's `--font-display` would loop in
-  `@theme`); Tailwind `font-sans` / `font-display` map to them. Build passes
-  with 2 daisyUI "Invalid empty selector" warnings (not looked into).
-  Browser font check not done; build does download the .woff2 files.
+- Tasks 1.1 to 1.6: scaffold, Tailwind + daisyUI, ESLint + Prettier, config,
+  SQLite + Drizzle, Docker. Notes: `ai/herd/` records › Result; git log.
+- Task 2.1 (c2dbe64): `showoff` theme in `global.css`, `BaseLayout.astro`,
+  fonts via Astro `fonts` config (stable in 7.4). Font vars are
+  `--astro-font-body` / `--astro-font-display`, mapped to Tailwind
+  `font-sans` / `font-display`. Build has 2 daisyUI "Invalid empty selector"
+  warnings (not looked into). Fonts not checked in a browser.
+- `.claude/` added to `.prettierignore` (3ca3d30), so lint should pass.
 
 ## Decisions
 
@@ -34,8 +30,7 @@ Updated: 2026-11-12
 - Deadline: live by Friday 2026-11-20. PRD priority 1 features first.
 - UI: atomic components on daisyUI; `docs/components.md` + dev `/styleguide`.
 - `DATA_DIR` env (`./data` dev, `/data` Docker); migrations run on app start.
-- Git: merge into local `develop`. Ranges use `~`. Prettier defaults;
-  `.claude/` is in `.prettierignore`.
+- Git: merge into local `develop`. Ranges use `~`. Prettier defaults.
   `@types/better-sqlite3@~9.6` (no 13.x types exist).
 
 ## Ruled out
@@ -50,6 +45,8 @@ Updated: 2026-11-12
 - Running `git-local-merge --help`: it has no help and does a real merge.
 - `@astrojs/tailwind`: deprecated for Tailwind 4; use `@tailwindcss/vite`.
 - drizzle-orm / drizzle-kit 1.0 release candidates: not stable.
+- Google Fonts `<link>` tags: Astro 7.4 Fonts API is stable.
+- Astro font var `--font-display`: loops in Tailwind `@theme`.
 
 ## Next
 
