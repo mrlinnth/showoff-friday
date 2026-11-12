@@ -45,6 +45,7 @@ No other runtime packages without asking. In particular, no UI framework islands
 - Time: store UTC. Edition boundaries (Friday, end of Sunday) are computed in `TEAM_TIMEZONE` (env, default `UTC`).
 - Abstractions: only when there is a clear reason. No repository layer, no service container, no event bus.
 - Naming: kebab-case file names for pages; PascalCase for `.astro` components.
+- UI components: read `docs/components.md` before building a screen; reuse its components; new shared components are added there and on `/styleguide`.
 
 ### Anonymity rule (hard requirement)
 Nobody can find out who voted for what or who reacted with what. That includes admins and anyone who can read the database, sessions, backups, or logs.
