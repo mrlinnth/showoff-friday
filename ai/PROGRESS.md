@@ -5,7 +5,7 @@ Updated: 2026-11-12
 ## Current
 
 - Feature: project-setup (built with `/herd`, one task at a time)
-- Task: 2.1 done; next is 2.2 (Atoms) in
+- Task: 2.2 done; next is 2.3 (Molecules) in
   `ai/plans/project-setup/02-ui-library.md` (no `[DONE]` markers)
 - Branch: `develop` (not pushed). `main` is behind (Task 1.1 only).
 
@@ -19,6 +19,10 @@ Updated: 2026-11-12
   Details: agent-memory record. Open: 2 daisyUI "Invalid empty selector"
   build warnings; fonts not checked in a browser. `.claude/` now in
   `.prettierignore`.
+- Task 2.2 (a87f6fb, merged to `develop`): `src/components/types.ts` + 5
+  atoms. Record: `ai/herd/2026-11-12-task-2-2-atoms.md`. Logo mark is the
+  prototype's 🎉 emoji. `~/refs` has no daisyUI docs; check
+  `node_modules/daisyui`.
 
 ## Decisions
 
@@ -47,7 +51,7 @@ Updated: 2026-11-12
 
 ## Next
 
-1. `/herd do task 2.2 of project-setup` (then 2.3 to 2.5).
+1. `/herd do task 2.3 of project-setup` (then 2.4, 2.5).
 2. `/feature-planner` for "Accounts & admin". Astro session/checkOrigin
    notes: git history of this file (commit 05bf583).
 
