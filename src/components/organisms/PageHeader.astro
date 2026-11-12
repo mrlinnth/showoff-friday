@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const { title, subtitle, backHref, backLabel = "Back" } = Astro.props;
+---
+
+<div class="mb-4">
+  {backHref && (
+    <a
+      href={backHref}
+      class="link link-hover text-base-content/70 mb-1 inline-block text-sm"
+    >
+      <span aria-hidden="true">←</span> {backLabel}
+    </a>
+  )}
+  <div class="flex flex-wrap items-end justify-between gap-2">
+    <div>
+      {subtitle && <p class="text-base-content/60 text-sm">{subtitle}</p>}
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="font-display text-3xl font-extrabold md:text-4xl">
+          {title}
+        </h1>
+        <slot name="badge" />
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <slot name="actions" />
+    </div>
+  </div>
+</div>

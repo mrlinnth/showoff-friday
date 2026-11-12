@@ -1,0 +1,52 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<dialog
+  {id}
+  class="modal modal-bottom sm:modal-middle"
+  aria-labelledby={titleId}
+>
+  <div class="modal-box">
+    <form method="dialog">
+      <button
+        class="btn btn-sm btn-circle btn-ghost absolute top-2 right-2"
+        aria-label="Close"
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
+    </form>
+    <h3 id={titleId} class="font-display pr-8 text-xl font-bold">
+      {title}
+    </h3>
+    <div class="py-3">
+      <slot />
+    </div>
+    <div class="modal-action">
+      <slot name="actions" />
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button tabindex="-1" aria-label="Close">
+      close
+    </button>
+  </form>
+</dialog>
+
+<script>
+  // Any button with data-modal-open="<dialog id>" opens that dialog.
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLElement>("[data-modal-open]");
+    const id = button?.dataset["modalOpen"];
+    if (!id) return;
+    const dialog = document.getElementById(id);
+    if (dialog instanceof HTMLDialogElement) dialog.showModal();
+  });
+</script>

@@ -9,6 +9,8 @@ export interface PersonSummary {
   avatar: AvatarValue;
 }
 
+export type NavUser = PersonSummary & { isAdmin: boolean };
+
 export interface ReactionTally {
   emoji: string;
   label: string;

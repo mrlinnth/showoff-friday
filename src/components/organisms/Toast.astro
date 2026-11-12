@@ -1,0 +1,31 @@
+---
+interface Props {
+  message?: string;
+  kind?: "success" | "info" | "error";
+}
+
+const { message, kind = "success" } = Astro.props;
+
+const KIND_CLASSES: Record<NonNullable<Props["kind"]>, string> = {
+  success: "alert-success",
+  info: "alert-info",
+  error: "alert-error",
+};
+---
+
+{message && (
+  <div class="toast toast-top toast-center z-[70]" data-toast>
+    <div class={`alert ${KIND_CLASSES[kind]}`} role="status">
+      <span>{message}</span>
+    </div>
+  </div>
+)}
+
+<script>
+  // Hide every toast after 4 seconds. No animation, so reduced motion is safe.
+  document.querySelectorAll<HTMLElement>("[data-toast]").forEach((toast) => {
+    setTimeout(() => {
+      toast.hidden = true;
+    }, 4000);
+  });
+</script>

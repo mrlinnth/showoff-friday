@@ -1,0 +1,24 @@
+---
+import BottomDock from "../components/organisms/BottomDock.astro";
+import Toast from "../components/organisms/Toast.astro";
+import TopNav from "../components/organisms/TopNav.astro";
+import type { NavUser } from "../components/types";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  user: NavUser;
+  toast?: { message: string; kind?: "success" | "info" | "error" };
+}
+
+const { title, user, toast } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <TopNav {user} />
+  <main class="mx-auto max-w-5xl px-4 pt-4 pb-28 md:px-6 md:pt-8 md:pb-10">
+    <slot />
+  </main>
+  <BottomDock {user} />
+  <Toast message={toast?.message} kind={toast?.kind} />
+</BaseLayout>

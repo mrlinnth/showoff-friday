@@ -1,12 +1,21 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { db } from "../lib/db";
+import EmptyState from "../components/molecules/EmptyState.astro";
+import type { NavUser } from "../components/types";
+import AppLayout from "../layouts/AppLayout.astro";
 
-// Temporary: touches the database so dev and build exercise the module. Task 2.4 removes it.
-db.run("select 1");
+// Sample user: replaced by `Astro.locals.user` in "Accounts & admin".
+const user: NavUser = {
+  id: 1,
+  name: "Sam Rivera",
+  avatar: { kind: "emoji", emoji: "🦊" },
+  isAdmin: true,
+};
 ---
 
-<BaseLayout title="Home">
-  <h1 class="font-display text-3xl font-extrabold">Showoff Friday</h1>
-  <button class="btn btn-primary">Placeholder</button>
-</BaseLayout>
+<AppLayout title="This Friday" {user}>
+  <EmptyState
+    icon="🎉"
+    title="Nothing here yet"
+    text="Projects for this Friday will show up here."
+  />
+</AppLayout>

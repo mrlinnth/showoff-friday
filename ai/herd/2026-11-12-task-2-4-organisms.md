@@ -48,7 +48,7 @@ Build Task 2.4 of `ai/plans/project-setup/02-ui-library.md`.
   links to them are fine.
 - Only theme colours; no one-off colour values.
 
-## Phase 1: Organisms and layouts
+## Phase 1: Organisms and layouts [DONE]
 
 Worker: sonnet
 
@@ -83,3 +83,9 @@ Tests:
   empty state, then stop it with `npx astro dev stop`. No browser check.
 
 ## Result
+
+- Phase 1 (sonnet): 6 organisms, `AppLayout`, `AuthLayout`, `NavUser` type,
+  `index.astro` on `AppLayout` (db import removed). Lint, check, build pass;
+  dev curl of `/` shows navbar, dock, empty state. Open: the known daisyUI
+  "Invalid empty selector" build warning; no browser check at 375px/1280px
+  yet.

@@ -1,0 +1,78 @@
+---
+import Avatar from "../atoms/Avatar.astro";
+import { NAV_ITEMS, ROUTES } from "../../lib/constants";
+import type { NavUser } from "../types";
+
+interface Props {
+  user: NavUser;
+}
+
+const { user } = Astro.props;
+const pathname = Astro.url.pathname;
+
+// Exact match for "/", prefix match for the other links.
+function isActive(href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+const hrefOf = (key: (typeof NAV_ITEMS)[number]["key"]): string =>
+  NAV_ITEMS.find((item) => item.key === key)?.href ?? "/";
+
+const friday = hrefOf("this-friday");
+const teasers = hrefOf("teasers");
+const archive = hrefOf("archive");
+const me = ROUTES.settings;
+---
+
+<nav
+  class="dock dock-md bg-base-100 border-base-300 z-40 border-t md:hidden"
+  aria-label="Main"
+>
+  <a
+    href={friday}
+    class:list={[isActive(friday) && "dock-active text-primary"]}
+    aria-current={isActive(friday) ? "page" : undefined}
+  >
+    <span class="text-xl" aria-hidden="true">
+      🎉
+    </span>
+    <span class="dock-label">Friday</span>
+  </a>
+  <a
+    href={teasers}
+    class:list={[isActive(teasers) && "dock-active text-primary"]}
+    aria-current={isActive(teasers) ? "page" : undefined}
+  >
+    <span class="text-xl" aria-hidden="true">
+      💡
+    </span>
+    <span class="dock-label">Teasers</span>
+  </a>
+  <a href={ROUTES.postProject} aria-label="Post a project">
+    <span
+      class="btn btn-primary btn-circle -mt-6 text-2xl shadow-lg"
+      aria-hidden="true"
+    >
+      ＋
+    </span>
+  </a>
+  <a
+    href={archive}
+    class:list={[isActive(archive) && "dock-active text-primary"]}
+    aria-current={isActive(archive) ? "page" : undefined}
+  >
+    <span class="text-xl" aria-hidden="true">
+      📚
+    </span>
+    <span class="dock-label">Archive</span>
+  </a>
+  <a
+    href={me}
+    class:list={[isActive(me) && "dock-active text-primary"]}
+    aria-current={isActive(me) ? "page" : undefined}
+  >
+    <Avatar avatar={user.avatar} name={user.name} size="sm" />
+    <span class="dock-label">Me</span>
+  </a>
+</nav>
