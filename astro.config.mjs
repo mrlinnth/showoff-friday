@@ -8,6 +8,11 @@ export default defineConfig({
   output: "server",
   adapter: node({ mode: "standalone" }),
 
+  // Dev server behind Caddy at test.hiyan.xyz.
+  server: {
+    allowedHosts: ["test.hiyan.xyz"],
+  },
+
   fonts: [
     {
       provider: fontProviders.google(),
