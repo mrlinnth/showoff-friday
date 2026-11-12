@@ -4,26 +4,31 @@ Updated: 2026-11-12
 
 ## Current
 
-- Feature: accounts-admin (`ai/plans/accounts-admin/`). Task 1.1 done
-  (4b7208f, merged into local `develop`). Next: Task 1.2 in `01-auth.md`.
+- Feature: accounts-admin (`ai/plans/accounts-admin/`). Phase 1 (`01-auth.md`,
+  Tasks 1.1 and 1.2) done and merged into local `develop`. Next:
+  `02-settings-and-admin.md` Task 2.1.
 - Branch: `develop`, not pushed; `main` is behind (Task 1.1 of project-setup only).
 
 ## Done
 
 - Kickoff: `ai/PRD.md`, `ai/CONSTRAINTS.md` (Autonomous: yes); `ai/prototype/`.
 - project-setup: all tasks. Notes: `ai/herd/` records, git log.
-- accounts-admin 1.1: users table (migration `drizzle/0000_*`),
-  `src/lib/passwords.ts`, `src/lib/users.ts`, `scripts/create-admin.ts`,
-  Dockerfile, README "First admin". Record:
+- accounts-admin 1.1: users table, passwords, create-admin CLI. Record:
   `ai/herd/2026-11-12-accounts-task-1-1-users.md`.
+- accounts-admin 1.2: sessions, middleware guard, login/logout actions, login
+  and 403 pages (381685b). Curl checks passed on a scratch DATA_DIR. Record:
+  `ai/herd/2026-11-12-accounts-task-1-2-login.md`.
 
 ## Open
 
+- Browser check of login/logout not done (1.2). Dev server on 4321 stopped
+  during the worker's tests (cause unknown); restart it first.
+- Form POST through the Caddy proxy may hit `checkOrigin` 403: test in browser.
+- BottomDock has no Log out entry: phone Log out belongs on Settings (2.x).
 - daisyUI "Invalid empty selector" warning (2.1, not seen lately).
 - 2 minor ProjectRow issues (`ai/herd/2026-11-12-task-2-3-molecules.md`).
 - FormField ids come from `name`: the same name twice on a page clashes.
 - Emoji not checked in a browser (test browser has no emoji font).
-- Form POST through the Caddy proxy may hit `checkOrigin` 403 (test in 1.2).
 - create-admin not run inside Docker yet (image not built). `sqlite3` CLI is
   not installed: check the DB with better-sqlite3.
 
@@ -35,17 +40,18 @@ Updated: 2026-11-12
   new shared components go there and on `/styleguide` (CONSTRAINTS).
 - `DATA_DIR` env (`./data` dev, `/data` Docker); migrations run on app start.
 - Git: merge into local `develop`. Ranges use `~`. Prettier defaults.
-  `@types/better-sqlite3@~9.6` (no 13.x types exist).
-- No daisyUI docs in `~/refs`: check `node_modules/daisyui`. Branch types:
-  feature, fix, refactor, chore, docs.
-- `qa-report js` skips `astro check`: name `npm run check` as a targeted test
-  in herd worker tasks. `hc` worker names must not look like ids (`t24`).
-- Accounts: per-user `session_version` ends sessions; `checkOrigin` default
-  true (verified in Astro 7.4.11); create-admin runs as plain Node 26 `.ts`.
-- Files the CLI imports (`config.ts`, `constants.ts`, `passwords.ts`,
-  `db/schema.ts`) use `.ts` import paths; keep them free of extension-less
-  imports. `toNavUser` returns `SessionUser` (NavUser + email, role).
+  `@types/better-sqlite3@~9.6`. Branch types: feature, fix, refactor, chore, docs.
+- No daisyUI docs in `~/refs`: check `node_modules/daisyui`.
+- Tests: name `npm run check` in herd worker tasks; final `test-runner` prompt
+  asks for `qa-report js` plus `npm run check`. `hc` names must not look like ids.
+- Accounts: per-user `session_version` ends sessions; `checkOrigin` default true;
+  create-admin runs as plain Node 26 `.ts`; CLI-imported files use `.ts` paths.
+- Sessions: driver via entrypoint `src/lib/session-driver.ts` (reads runtime
+  DATA_DIR); cookie and ttl 30 days (`SESSION_SECONDS`). Logout runs in
+  middleware (form actions run after middleware). Use `src/lib/auth.ts`
+  (`bumpSessionVersion` returns the new version) for 2.x password changes.
 - Browser width checks: Chrome tool can't resize; use a same-origin iframe.
+- Herd workers hit the `Bash(rm *)` ask rule often; the user approves them.
 
 ## Ruled out
 
@@ -61,11 +67,14 @@ Updated: 2026-11-12
 - Sessions table to end sessions: fsLite store can't list per user.
 - `vite.config.js` for allowed hosts: Astro's own `server.allowedHosts` does it.
 - CLI importing `src/lib/db/index.ts`; tsx/ts-node (Node 26 strips types).
+- `sessionDrivers.fsLite({ base })` in astro.config: options frozen at build.
+- Login rate limiting or lockout: out of scope (requirements).
 
 ## Next
 
-1. `/herd do next`: Task 1.2 of accounts-admin (sessions, middleware, login,
-   logout), then 02-settings-and-admin Tasks 2.1-2.4.
+1. Restart dev server; browser check of login, wrong password, logout (also
+   through the Caddy domain for `checkOrigin`).
+2. `/herd do next`: 02-settings-and-admin Tasks 2.1-2.4.
 
 ## Open questions (need user OK)
 
