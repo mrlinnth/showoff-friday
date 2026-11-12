@@ -62,8 +62,10 @@ Updated: 2026-11-12
 
 1. `/herd do task 2.5 of project-setup`.
 2. Browser check of `/` at 375px and 1280px (dock, navbar, no side scroll).
-3. `/feature-planner` for "Accounts & admin". Astro session/checkOrigin
-   notes: git history of this file (commit 05bf583).
+3. Build "Accounts & admin": plans in `ai/plans/accounts-admin/`
+   (01-auth: Tasks 1.1-1.2; 02-settings-and-admin: Tasks 2.1-2.4, needs
+   project-setup 2.5 first). Planned 2026-11-12, autonomous; assumptions in
+   its `requirements.md`.
 
 ## Open questions (need user OK)
 
