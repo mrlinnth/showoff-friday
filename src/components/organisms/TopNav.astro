@@ -1,4 +1,5 @@
 ---
+import { actions } from "astro:actions";
 import Avatar from "../atoms/Avatar.astro";
 import Logo from "../atoms/Logo.astro";
 import { NAV_ITEMS, ROUTES } from "../../lib/constants";
@@ -69,7 +70,7 @@ function isActive(href: string): boolean {
           </li>
         )}
         <li>
-          <form method="POST" action="/logout">
+          <form method="POST" action={actions.auth.logout}>
             <button type="submit" class="w-full text-left">
               Log out
             </button>

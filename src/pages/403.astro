@@ -1,0 +1,23 @@
+---
+import EmptyState from "../components/molecules/EmptyState.astro";
+import AppLayout from "../layouts/AppLayout.astro";
+
+// Reached by the middleware (rewrite) for non-admins on /admin/*.
+// The middleware only rewrites here for logged-in users.
+const user = Astro.locals.user;
+if (!user) return Astro.redirect("/login");
+
+Astro.response.status = 403;
+---
+
+<AppLayout title="No access" {user}>
+  <EmptyState
+    icon="🔒"
+    title="You can't open this page"
+    text="Only admins can use this part of the site."
+  >
+    <a href="/" class="btn btn-primary btn-sm">
+      Back to home
+    </a>
+  </EmptyState>
+</AppLayout>

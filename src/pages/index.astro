@@ -1,15 +1,10 @@
 ---
 import EmptyState from "../components/molecules/EmptyState.astro";
-import type { NavUser } from "../components/types";
 import AppLayout from "../layouts/AppLayout.astro";
 
-// Sample user: replaced by `Astro.locals.user` in "Accounts & admin".
-const user: NavUser = {
-  id: 1,
-  name: "Sam Rivera",
-  avatar: { kind: "emoji", emoji: "🦊" },
-  isAdmin: true,
-};
+// The middleware sends guests to /login, so a user is always set here.
+const user = Astro.locals.user;
+if (!user) return Astro.redirect("/login");
 ---
 
 <AppLayout title="This Friday" {user}>

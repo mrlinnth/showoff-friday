@@ -1,0 +1,59 @@
+---
+import { actions } from "astro:actions";
+import FormField from "../components/molecules/FormField.astro";
+import AuthLayout from "../layouts/AuthLayout.astro";
+
+const result = Astro.getActionResult(actions.auth.login);
+if (result && !result.error) return Astro.redirect("/");
+
+// Keep the email the person typed. The password is never sent back.
+const submitted = Astro.request.method === "POST" && result?.error;
+const formData = submitted ? await Astro.request.clone().formData() : null;
+const emailValue = formData?.get("email");
+const email = typeof emailValue === "string" ? emailValue : "";
+const errorText = result?.error?.message;
+---
+
+<AuthLayout title="Log in">
+  <div class="mb-6 text-center">
+    <div class="inline-block text-5xl" aria-hidden="true">
+      🎉
+    </div>
+    <h1 class="font-display mt-2 text-3xl font-extrabold">Showoff Friday</h1>
+    <p class="text-base-content/70">Show what you made this week.</p>
+  </div>
+  <form
+    method="POST"
+    action={actions.auth.login}
+    class="card bg-base-100 shadow-sm"
+  >
+    <div class="card-body gap-3">
+      {errorText && (
+        <div role="alert" class="alert alert-error alert-soft text-sm">
+          {errorText}
+        </div>
+      )}
+      <FormField
+        label="Email"
+        name="email"
+        type="email"
+        value={email}
+        autocomplete="username"
+        required
+      />
+      <FormField
+        label="Password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        required
+      />
+      <button type="submit" class="btn btn-primary mt-2 w-full">
+        Log in
+      </button>
+      <p class="text-base-content/60 text-center text-xs">
+        No account? Ask an admin. Forgot your password? An admin can reset it.
+      </p>
+    </div>
+  </form>
+</AuthLayout>
