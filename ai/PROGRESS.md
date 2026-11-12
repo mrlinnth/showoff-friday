@@ -1,11 +1,11 @@
 # Progress
 
-Updated: 2026-11-11
+Updated: 2026-11-12
 
 ## Current
 
 - Feature: project-setup (built with `/herd`, one task at a time)
-- Task: 1.6 done; next is Task 2.1. Plan: `ai/plans/project-setup/`
+- Task: 2.1 done; next is Task 2.2. Plan: `ai/plans/project-setup/`
   (no `[DONE]` markers; herd records in `ai/herd/2026-11-11-task-1-*.md`)
 - Branch: `develop` (not pushed). `main` is behind (Task 1.1 only).
 
@@ -19,6 +19,13 @@ Updated: 2026-11-11
   `README.md`. better-sqlite3 has no prebuilt binary for Node 26, so the
   build stage installs python3, make, g++. Verified in Docker: GET / = 200,
   `/data/app.db` created. Image 650MB.
+- Task 2.1 (c2dbe64): `showoff` theme in `global.css` (matches prototype),
+  `BaseLayout.astro`. Astro 7.4 Fonts API is stable: `fonts` config with
+  `fontProviders.google()`. Font vars are `--astro-font-body` /
+  `--astro-font-display` (the plan's `--font-display` would loop in
+  `@theme`); Tailwind `font-sans` / `font-display` map to them. Build passes
+  with 2 daisyUI "Invalid empty selector" warnings (not looked into).
+  Browser font check not done; build does download the .woff2 files.
 
 ## Decisions
 
@@ -45,15 +52,15 @@ Updated: 2026-11-11
 
 ## Next
 
-1. `/herd do task 2.1 of project-setup` (then 2.2 to 2.5).
+1. `/herd do task 2.2 of project-setup` (then 2.3 to 2.5).
 2. `/feature-planner` for "Accounts & admin". Astro session/checkOrigin
    notes: git history of this file (commit 05bf583).
 
 ## Open questions (need user OK)
 
-- Add `@eslint/js`? Add `.claude` to `.prettierignore`?
+- Add `@eslint/js`? Add `.claude` to `.prettierignore`? (`npm run lint`
+  fails on Prettier for `.claude/settings.local.json` until then.)
 - `npm audit` (10-14 moderate) not reviewed; no `audit fix --force`.
 - Push `develop`? When to bring `main` up to date?
 - Team timezone (default UTC): PRD › Prototype decisions.
-- Astro 7.4 Fonts API stable? Task 2.1 checks; fallback Google Fonts links.
 - Blockers: none. Herd workers stop on permission prompts; user answers.
