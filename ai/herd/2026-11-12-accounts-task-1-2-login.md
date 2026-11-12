@@ -43,7 +43,7 @@ Build Task 1.2 of `ai/plans/accounts-admin/01-auth.md`.
 - The worker tests the login flow with `curl` (cookie jar, `Origin` header);
   the planner does the browser check.
 
-## Phase 1: Sessions, middleware, login and logout
+## Phase 1: Sessions, middleware, login and logout [DONE]
 
 Worker: sonnet
 
@@ -84,3 +84,13 @@ Tests:
   Report which checks passed and how.
 
 ## Result
+
+- Phase 1: sessions (fsLite), auth helpers, middleware guard, login/logout
+  actions, login and 403 pages, real user in index and TopNav. Lint, check,
+  build pass; curl checks pass on a scratch DATA_DIR (guest redirect, login,
+  same error for wrong password and unknown email, inactive user, version
+  bump, member 403, logout, foreign Origin 403, cookie Max-Age 30 days).
+  Deviations: `src/lib/session-driver.ts` (Astro freezes driver options at
+  build, so the driver reads runtime DATA_DIR); logout runs in middleware
+  (Astro runs form actions after middleware). Not done: browser check;
+  BottomDock has no Log out (Settings task).

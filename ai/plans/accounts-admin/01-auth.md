@@ -61,7 +61,7 @@ running it again with the same email fails with a clear message.
 
 ---
 
-## Task 1.2: Sessions, middleware guard, login and logout
+## Task 1.2: Sessions, middleware guard, login and logout [DONE]
 
 Depends on: Task 1.1
 
